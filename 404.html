@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Status Check - REMAWED10</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      color: #ffffff;
+      overflow-x: hidden;
+      background: linear-gradient(-45deg, #4a0000, #990000, #c41212, #2b0000);
+      background-size: 400% 400%;
+      animation: windowsRedFlow 12s ease infinite;
+      transition: background 0.5s ease;
+    }
+
+    body.state-ok {
+      background: linear-gradient(-45deg, #062b16, #0b5229, #137a3f, #041c0e);
+      background-size: 400% 400%;
+    }
+
+    @keyframes windowsRedFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 80, 80, 0.14) 0%, rgba(0, 0, 0, 0.68) 100%);
+      pointer-events: none;
+    }
+
+    .error-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      width: 100%;
+      padding: 36px;
+      background: rgba(20, 5, 5, 0.6);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    body.state-ok .error-wrapper {
+      background: rgba(5, 22, 12, 0.62);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 25px rgba(255, 60, 60, 0.55);
+      flex-shrink: 0;
+      background-color: #1a0000;
+    }
+
+    body.state-ok .logo-circle {
+      box-shadow: 0 0 25px rgba(34, 197, 94, 0.5);
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .face-motif {
+      font-size: 54px;
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -2px;
+      user-select: none;
+    }
+
+    .lang-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .lang-box select {
+      background: rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .error-text h1 {
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .error-text p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .diagnostics-box {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(255, 230, 230, 0.92);
+      background: rgba(0, 0, 0, 0.38);
+      padding: 12px 14px;
+      border-radius: 8px;
+      border-left: 3px solid #ff4d4d;
+    }
+
+    body.state-ok .diagnostics-box {
+      color: rgba(210, 255, 225, 0.95);
+      border-left-color: #22c55e;
+    }
+
+    .actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .btn-discord {
+      background: #ffffff;
+      color: #8a0000;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    body.state-ok .btn-discord {
+      color: #0b5229;
+    }
+
+    .btn-discord:hover {
+      background: #f0f0f0;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="error-wrapper">
+    <div class="header-row">
+      <div class="brand-left">
+        <div class="logo-circle">
+          <img src="https://raw.githubusercontent.com/Remastfe10/REMAWED10-HUB/main/1.jpg" alt="REMAWED10 Logo">
+        </div>
+        <div class="face-motif" id="face-motif">:(</div>
+      </div>
+
+      <div class="lang-box">
+        <label for="lang-select" id="lang-label">Language:</label>
+        <select id="lang-select">
+          <option value="en">English</option>
+          <option value="it">Italiano</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="error-text">
+      <h1 id="status-title">Checking system status...</h1>
+      <p id="status-desc">Running real connection, server, and page checks.</p>
+    </div>
+
+    <div class="diagnostics-box" id="diagnostics-box">
+      DIAGNOSTIC: RUNNING_CHECKS...
+    </div>
+
+    <div class="actions-row">
+      <button type="button" class="btn btn-secondary" id="btn-retry">
+        Try reloading previous link
+      </button>
+      <a href="https://discord.com/invite/gn9f7D8gxX" target="_blank" rel="noopener noreferrer" class="btn btn-discord" id="btn-discord">
+        Contact Discord Support
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const TRANSLATIONS = {
+      en: {
+        langLabel: "Language:",
+        retryBtn: "Try reloading previous link",
+        discordBtn: "Contact Discord Support",
+        checkingTitle: "Checking system status...",
+        checkingDesc: "Verifying network connection, server reachability, and requested page.",
+        ok: {
+          face: ":)",
+          title: "Everything is OK - No code error detected",
+          desc: "Your connection is active, the server responds normally, and no broken path or runtime error was detected.",
+          code: "STATUS: OK | NO_CODE_ERROR"
+        },
+        "989": {
+          face: ":(",
+          title: "989 - Connection / Wi-Fi Offline",
+          desc: "No active internet or Wi-Fi connection was detected. Check your network and try again.",
+          code: "CODE: 989 | OFFLINE_OR_NO_NETWORK"
+        },
+        "666": {
+          face: ":(",
+          title: "666 - Global Server / Reachability Error",
+          desc: "Your device appears online, but the server or resource did not respond properly or timed out.",
+          code: "CODE: 666 | GLOBAL_SERVER_ERROR"
+        },
+        "404": {
+          face: ":(",
+          title: "404 - Page Not Found",
+          desc: "Connection and server checks passed, but the requested page path does not exist on this site.",
+          code: "CODE: 404 | PAGE_NOT_FOUND"
+        }
+      },
+      it: {
+        langLabel: "Lingua:",
+        retryBtn: "Prova a ricaricare il link precedente",
+        discordBtn: "Contatta l'assistenza Discord",
+        checkingTitle: "Verifica stato in corso...",
+        checkingDesc: "Controllo reale di connessione, raggiungibilità del server e percorso della pagina.",
+        ok: {
+          face: ":)",
+          title: "È tutto OK - Nessun errore di codice rilevato",
+          desc: "La connessione è attiva, il server risponde correttamente e non risultano errori di codice o pagine mancanti.",
+          code: "STATO: OK | NESSUN_ERRORE_DI_CODICE"
+        },
+        "989": {
+          face: ":(",
+          title: "989 - Errore di connessione / Wi-Fi offline",
+          desc: "È stata rilevata l'assenza di connessione internet o Wi-Fi. Controlla la rete e riprova.",
+          code: "CODICE: 989 | WIFI_OFFLINE_O_NESSUNA_RETE"
+        },
+        "666": {
+          face: ":(",
+          title: "666 - Errore del server globale",
+          desc: "La rete sembra attiva, ma il server non ha risposto correttamente o è andato in timeout.",
+          code: "CODICE: 666 | ERRORE_SERVER_GLOBALE"
+        },
+        "404": {
+          face: ":(",
+          title: "404 - Pagina non trovata",
+          desc: "Connessione e server risultano raggiungibili, ma la pagina richiesta non è stata trovata.",
+          code: "CODICE: 404 | PAGINA_NON_TROVATA"
+        }
+      },
+      es: {
+        langLabel: "Idioma:",
+        retryBtn: "Intentar recargar el enlace anterior",
+        discordBtn: "Contactar soporte en Discord",
+        checkingTitle: "Comprobando el estado...",
+        checkingDesc: "Verificando conexión de red, respuesta del servidor y ruta solicitada.",
+        ok: {
+          face: ":)",
+          title: "Todo está OK - Sin errores de código",
+          desc: "La conexión está activa, el servidor responde bien y no se detectaron errores de código.",
+          code: "ESTADO: OK | SIN_ERROR_DE_CODIGO"
+        },
+        "989": {
+          face: ":(",
+          title: "989 - Error de conexión / Wi-Fi sin red",
+          desc: "No se detectó conexión a internet o Wi-Fi. Revisa tu red e inténtalo de nuevo.",
+          code: "CÓDIGO: 989 | SIN_CONEXION_WIFI"
+        },
+        "666": {
+          face: ":(",
+          title: "666 - Error global del servidor",
+          desc: "Hay red, pero el servidor no respondió correctamente o superó el tiempo de espera.",
+          code: "CÓDIGO: 666 | ERROR_GLOBAL_SERVIDOR"
+        },
+        "404": {
+          face: ":(",
+          title: "404 - Página no encontrada",
+          desc: "La red y el servidor funcionan, pero la página solicitada no existe.",
+          code: "CÓDIGO: 404 | PAGINA_NO_ENCONTRADA"
+        }
+      },
+      fr: {
+        langLabel: "Langue :",
+        retryBtn: "Essayer de recharger le lien précédent",
+        discordBtn: "Contacter le support Discord",
+        checkingTitle: "Vérification en cours...",
+        checkingDesc: "Contrôle de la connexion, du serveur et de la page demandée.",
+        ok: {
+          face: ":)",
+          title: "Tout est OK - Aucune erreur de code détectée",
+          desc: "La connexion est active, le serveur répond et aucune erreur de code n'a été détectée.",
+          code: "ÉTAT : OK | AUCUNE_ERREUR_DE_CODE"
+        },
+        "989": {
+          face: ":(",
+          title: "989 - Erreur de connexion / Wi-Fi hors ligne",
+          desc: "Aucune connexion internet ou Wi-Fi détectée. Vérifiez votre réseau.",
+          code: "CODE : 989 | HORS_LIGNE_WIFI"
+        },
+        "666": {
+          face: ":(",
+          title: "666 - Erreur serveur globale",
+          desc: "Le réseau est actif mais le serveur n'a pas répondu correctement ou a expiré.",
+          code: "CODE : 666 | ERREUR_SERVEUR_GLOBALE"
+        },
+        "404": {
+          face: ":(",
+          title: "404 - Page introuvable",
+          desc: "Le réseau et le serveur sont accessibles, mais la page demandée est introuvable.",
+          code: "CODE : 404 | PAGE_INTROUVABLE"
+        }
+      },
+      de: {
+        langLabel: "Sprache:",
+        retryBtn: "Vorherigen Link erneut laden",
+        discordBtn: "Discord-Support kontaktieren",
+        checkingTitle: "Status wird geprüft...",
+        checkingDesc: "Verbindung, Servererreichbarkeit und Seitenpfad werden geprüft.",
+        ok: {
+          face: ":)",
+          title: "Alles OK - Kein Codefehler erkannt",
+          desc: "Die Verbindung ist aktiv, der Server antwortet normal und es wurden keine Codefehler erkannt.",
+          code: "STATUS: OK | KEIN_CODEFEHLER"
+        },
+        "989": {
+          face: ":(",
+          title: "989 - Verbindungsfehler / Wi-Fi offline",
+          desc: "Keine Internet- oder Wi-Fi-Verbindung erkannt. Bitte Verbindung prüfen.",
+          code: "CODE: 989 | OFFLINE_KEIN_NETZWERK"
+        },
+        "666": {
+          face: ":(",
+          title: "666 - Globaler Serverfehler",
+          desc: "Netzwerk ist aktiv, aber der Server hat nicht korrekt geantwortet oder ein Timeout gemeldet.",
+          code: "CODE: 666 | GLOBALER_SERVERFEHLER"
+        },
+        "404": {
+          face: ":(",
+          title: "404 - Seite nicht gefunden",
+          desc: "Netzwerk und Server sind erreichbar, aber die angeforderte Seite existiert nicht.",
+          code: "CODE: 404 | SEITE_NICHT_GEFUNDEN"
+        }
+      }
+    };
+
+    function detectClientLang() {
+      const candidates = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "en"];
+      for (const lang of candidates) {
+        const base = (lang || "").toLowerCase().split("-")[0];
+        if (TRANSLATIONS[base]) return base;
+      }
+      return "en";
+    }
+
+    let currentLang = detectClientLang();
+    let currentState = null;
+    let detailLine = "";
+
+    const langSelect = document.getElementById("lang-select");
+    const retryBtn = document.getElementById("btn-retry");
+
+    function render() {
+      const pack = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+      document.documentElement.lang = currentLang;
+      document.getElementById("lang-label").textContent = pack.langLabel;
+      retryBtn.textContent = pack.retryBtn;
+      document.getElementById("btn-discord").textContent = pack.discordBtn;
+      langSelect.value = currentLang;
+
+      if (!currentState) {
+        document.body.classList.remove("state-ok");
+        document.getElementById("page-title").textContent = `${pack.checkingTitle} - REMAWED10`;
+        document.getElementById("face-motif").textContent = ":/";
+        document.getElementById("status-title").textContent = pack.checkingTitle;
+        document.getElementById("status-desc").textContent = pack.checkingDesc;
+        document.getElementById("diagnostics-box").textContent = "DIAGNOSTIC: RUNNING_CHECKS...";
+        return;
+      }
+
+      const item = pack[currentState];
+      document.body.classList.toggle("state-ok", currentState === "ok");
+      document.getElementById("page-title").textContent = `${item.title} - REMAWED10`;
+      document.getElementById("face-motif").textContent = item.face;
+      document.getElementById("status-title").textContent = item.title;
+      document.getElementById("status-desc").textContent = item.desc;
+      document.getElementById("diagnostics-box").textContent =
+        `${item.code}${detailLine ? " | " + detailLine : ""}`;
+    }
+
+    async function fetchWithTimeout(url, ms = 4000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
+      try {
+        return await fetch(url, { cache: "no-store", signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function runRealDiagnostics() {
+      render();
+
+      const path = window.location.pathname || "/";
+      const isDirect404File = /\/404\.html$/i.test(path);
+
+      if (!navigator.onLine) {
+        currentState = "989";
+        detailLine = "NAVIGATOR_ONLINE=FALSE";
+        render();
+        return;
+      }
+
+      let serverReachable = false;
+      try {
+        const probe = await fetchWithTimeout(`${window.location.origin}/?ping=${Date.now()}`, 4000);
+        if (probe.status >= 500) {
+          currentState = "666";
+          detailLine = `HTTP_STATUS=${probe.status}`;
+          render();
+          return;
+        }
+        serverReachable = true;
+      } catch (err) {
+        if (!navigator.onLine) {
+          currentState = "989";
+          detailLine = "NETWORK_DROPPED_DURING_CHECK";
+        } else {
+          currentState = "666";
+          detailLine = `SERVER_UNREACHABLE (${err.name || "FETCH_ERROR"})`;
+        }
+        render();
+        return;
+      }
+
+      if (serverReachable && !isDirect404File) {
+        currentState = "404";
+        detailLine = `PATH=${path}`;
+      } else {
+        currentState = "ok";
+        detailLine = `PATH=${path} | ONLINE=TRUE`;
+      }
+      render();
+    }
+
+    retryBtn.addEventListener("click", () => {
+      const prev = document.referrer;
+      if (prev && prev !== window.location.href) {
+        window.location.href = prev;
+      } else {
+        window.location.reload();
+      }
+    });
+
+    langSelect.addEventListener("change", (e) => {
+      currentLang = e.target.value;
+      render();
+    });
+
+    window.addEventListener("offline", () => {
+      currentState = "989";
+      detailLine = "EVENT_OFFLINE_DETECTED";
+      render();
+    });
+
+    window.addEventListener("online", () => {
+      runRealDiagnostics();
+    });
+
+    runRealDiagnostics();
+  </script>
+
+</body>
+</html>
