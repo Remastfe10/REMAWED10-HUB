@@ -3,717 +3,2063 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>REMAWED10</title>
+<title>Remawed10</title>
 
 <!-- Favicon -->
 <link rel="icon" href="1.jpg" type="image/jpeg">
 <link rel="shortcut icon" href="1.jpg" type="image/jpeg">
 <link rel="apple-touch-icon" href="1.jpg">
 
-<!-- Google Fonts Gaming & Futuristic -->
+<!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg-dark: #05050d;
-  --card-bg: rgba(13, 14, 28, 0.75);
-  --card-border: rgba(0, 240, 255, 0.3);
-  --text-main: #ffffff;
-  --text-muted: #8b9bb4;
-  --neon-cyan: #00f0ff;
-  --neon-pink: #ff007f;
-  --neon-purple: #9d00ff;
-  --neon-green: #00ff66;
-  --neon-yellow: #ffea00;
-  --neon-orange: #ff5500;
+  --bg-deep: #05070b;
+  --bg-surface: rgba(12, 16, 26, 0.86);
+  --bg-card: rgba(16, 22, 36, 0.92);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --accent-green: #00ff7f;
+  --accent-cyan: #00e5ff;
+  --accent-pink: #ff1e7a;
+  --accent-purple: #a855f7;
+  --accent-orange: #ff6b00;
+  --accent-gold: #ffd000;
+  --text-main: #f4f7fb;
+  --text-muted: #8a99ad;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 11px;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-body { 
-  margin: 0; 
-  font-family: 'Rajdhani', sans-serif;
-  background-color: var(--bg-dark);
-  color: var(--text-main); 
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
   min-height: 100vh;
-  position: relative;
   overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Background Canvas & Grid Overlay */
-#bg-canvas {
+/* --- BLOCCO ANIMAZIONI SCHERMO SENZA ROMPERE IL LAYOUT --- */
+body.no-animations *,
+body.no-animations *::before,
+body.no-animations *::after {
+  animation: none !important;
+  animation-play-state: paused !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+body.no-animations .link-card,
+body.no-animations .quick-card,
+body.no-animations .tab-panel.active {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+body.no-animations #fx-canvas,
+body.no-animations .cyber-grid,
+body.no-animations .ambient-aurora,
+body.no-animations .orbit-satellite,
+body.no-animations .pulse-ring-wave {
+  display: none !important;
+}
+
+/* --- ANTEPRIME DISABILITATE DI DEFAULT (ATTIVABILI IN IMPOSTAZIONI) --- */
+body.previews-disabled .section-frame-wrap {
+  display: none !important;
+}
+
+/* Sfondo Canvas Interattivo */
+#fx-canvas {
   position: fixed;
-  top: 0; left: 0; width: 100%; height: 100%;
+  inset: 0;
   z-index: -2;
   pointer-events: none;
 }
 
-body::before {
-  content: "";
+/* Griglia Animata */
+.cyber-grid {
   position: fixed;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: 
-    radial-gradient(circle at 20% 20%, rgba(255, 0, 127, 0.12) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(0, 240, 255, 0.12) 0%, transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(157, 0, 255, 0.1) 0%, transparent 70%),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px) 0 0 / 50px 50px,
-    linear-gradient(0deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px) 0 0 / 50px 50px;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  animation: gridDrift 15s linear infinite;
+}
+
+@keyframes gridDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 44px 44px; }
+}
+
+.ambient-aurora {
+  position: fixed;
+  inset: -20%;
   z-index: -1;
   pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(0, 229, 255, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 50% 85%, rgba(255, 30, 122, 0.12) 0%, transparent 45%);
+  animation: auroraPulse 6s ease-in-out infinite alternate;
 }
 
-.container { width: min(1280px, 94%); margin: auto; }
-
-header { padding: 45px 0 25px; text-align: center; position: relative; }
-
-/* Logo Principale Circolare Ottimizzato */
-.top-logo {
-  width: 210px;
-  max-width: 80%;
-  height: 210px;
-  margin: 0 auto 22px;
-  display: block;
-  border-radius: 50%;
-  border: 3px solid transparent;
-  background: linear-gradient(var(--bg-dark), var(--bg-dark)) padding-box,
-              linear-gradient(135deg, var(--neon-cyan), var(--neon-pink), var(--neon-purple), var(--neon-green)) border-box;
-  box-shadow: 0 0 30px rgba(0, 240, 255, 0.4), 0 0 50px rgba(255, 0, 127, 0.3);
-  transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
-  object-fit: cover;
-  animation: floatLogo 4s ease-in-out infinite alternate;
+@keyframes auroraPulse {
+  0% { transform: scale(1) rotate(0deg); }
+  100% { transform: scale(1.14) rotate(3deg); }
 }
 
-@keyframes floatLogo {
-  0% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(1deg); }
-  100% { transform: translateY(0px) rotate(-1deg); }
+/* --- NAVBAR --- */
+.navbar-wrapper {
+  position: sticky;
+  top: 14px;
+  z-index: 100;
+  width: min(1380px, 96%);
+  margin: 14px auto 0;
+  animation: slideDownBounce 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.top-logo:hover {
-  transform: scale(1.08) rotate(2deg);
-  box-shadow: 0 0 50px rgba(0, 240, 255, 0.8), 0 0 80px rgba(255, 0, 127, 0.7);
+@keyframes slideDownBounce {
+  0% { opacity: 0; transform: translateY(-40px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Container Pulsanti Header */
-.header-buttons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin: 20px auto 25px;
-}
-
-/* Pulsante Roblox & Info Gaming RGB Fluid */
-.btn-roblox, .btn-info {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 18px 30px;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 15px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: #ffffff;
-  background: linear-gradient(135deg, #ff007f, #7928ca, #00dfd8, #00ff66, #ffea00);
-  background-size: 300% 300%;
-  animation: rainbowMove 4s ease infinite;
-  text-decoration: none;
-  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 0 35px rgba(255, 0, 127, 0.6), 0 0 25px rgba(0, 240, 255, 0.5);
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  cursor: pointer;
-  text-transform: uppercase;
-  position: relative;
-  overflow: hidden;
-}
-
-@keyframes rainbowMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.btn-roblox:hover, .btn-info:hover {
-  transform: translateY(-5px) scale(1.05);
-  box-shadow: 0 0 60px rgba(0, 240, 255, 0.9), 0 0 90px rgba(255, 0, 127, 0.8);
-}
-
-.hand-icon {
-  font-size: 22px;
-  animation: pulseIcon 1.2s infinite alternate;
-}
-
-@keyframes pulseIcon {
-  0% { transform: scale(1); filter: drop-shadow(0 0 2px #fff); }
-  100% { transform: scale(1.35) rotate(10deg); filter: drop-shadow(0 0 12px #00f0ff); }
-}
-
-h1 { 
-  margin: 15px 0 10px; 
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(36px, 6vw, 68px); 
-  font-weight: 900;
-  letter-spacing: 3px; 
-  text-transform: uppercase;
-  background: linear-gradient(90deg, #ff007f, #00f0ff, #00ff66, #ffea00, #ff007f);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: rainbowText 4s linear infinite;
-  filter: drop-shadow(0 0 25px rgba(0, 240, 255, 0.5));
-  position: relative;
-  display: inline-block;
-}
-
-@keyframes rainbowText {
-  to { background-position: 200% center; }
-}
-
-.subtitle { 
-  margin: 0 auto; 
-  max-width: 760px; 
-  color: var(--text-muted); 
-  font-size: 19px; 
-  font-weight: 700;
-  letter-spacing: 0.8px;
-}
-.subtitle b { 
-  color: var(--neon-cyan); 
-  text-shadow: 0 0 12px var(--neon-cyan); 
-}
-
-/* Control Panel / Toolbar */
-.control-panel {
+.navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  margin: 35px 0 32px;
-  background: rgba(13, 14, 28, 0.85);
-  padding: 16px 24px;
-  border: 1px solid var(--neon-cyan);
-  backdrop-filter: blur(16px);
-  clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
-  flex-wrap: wrap;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 240, 255, 0.15);
-}
-
-.search-box { flex: 1; min-width: 260px; }
-
-#search { 
-  width: 100%;
-  padding: 14px 20px; 
-  border: 2px solid rgba(0, 240, 255, 0.3);
-  background: rgba(4, 5, 14, 0.95);
-  color: var(--text-main); 
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 19px; 
-  font-weight: 700;
-  outline: none; 
-  transition: all 0.3s ease;
-  border-radius: 6px;
-}
-#search::placeholder { color: #5a6e8c; }
-#search:focus { 
-  border-color: var(--neon-pink); 
-  box-shadow: 0 0 25px rgba(255, 0, 127, 0.5), inset 0 0 10px rgba(255, 0, 127, 0.2); 
-}
-
-/* Counter HUD Slot Attivi */
-.active-counter {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--neon-green);
-  background: rgba(0, 255, 102, 0.1);
-  border: 1.5px solid var(--neon-green);
-  padding: 13px 22px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  letter-spacing: 1.5px;
-  box-shadow: 0 0 20px rgba(0, 255, 102, 0.25);
-  cursor: pointer;
-  user-select: none;
-  transition: all 0.3s ease;
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-}
-
-.active-counter:hover {
-  background: rgba(0, 255, 102, 0.22);
-  box-shadow: 0 0 30px rgba(0, 255, 102, 0.6);
-  transform: translateY(-2px);
-}
-
-.active-counter.disabled {
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: none;
-}
-
-.active-counter .status-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--neon-green);
-  box-shadow: 0 0 12px var(--neon-green);
-  animation: blink 1s infinite alternate;
-}
-
-@keyframes blink {
-  0% { opacity: 0.3; transform: scale(0.8); }
-  100% { opacity: 1; transform: scale(1.3); }
-}
-
-.active-counter.disabled .status-dot {
-  background: var(--text-muted);
-  box-shadow: none;
-  animation: none;
-}
-
-/* Grid & Cards (Slots) */
-.grid { 
-  display: grid; 
-  grid-template-columns: repeat(2, minmax(0, 1fr)); 
-  gap: 20px; 
-  padding-bottom: 60px; 
-}
-
-.slot { 
-  display: flex; 
-  align-items: center; 
-  gap: 16px; 
-  background: var(--card-bg);
-  border: 1px solid rgba(0, 240, 255, 0.2); 
-  padding: 16px 22px;
-  backdrop-filter: blur(14px); 
+  gap: 10px;
+  padding: 10px 16px;
+  background: rgba(10, 14, 22, 0.92);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), 0 0 25px rgba(0, 229, 255, 0.1);
   position: relative;
-  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
-  transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
   overflow: hidden;
 }
 
-/* Shimmer Light Reflection */
-.slot::before {
+.navbar::before {
   content: "";
   position: absolute;
-  top: 0; left: -150%;
-  width: 100%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
-  transition: left 0.7s ease;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+  animation: navSweep 4.2s ease-in-out infinite;
   pointer-events: none;
 }
 
-.slot:hover::before {
-  left: 150%;
+@keyframes navSweep {
+  0%, 55% { left: -100%; }
+  100% { left: 160%; }
 }
 
-.slot:hover {
-  transform: translateY(-4px) scale(1.01);
-  border-color: var(--neon-pink);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.9), 0 0 25px rgba(255, 0, 127, 0.4);
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-.slot.is-active { border-left: 5px solid var(--neon-green); }
-.slot.is-empty { border-left: 5px solid rgba(255, 255, 255, 0.15); opacity: 0.65; }
+.brand img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-cyan);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.45);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 
-.slot-number { 
-  width: 48px; 
-  height: 48px; 
-  display: grid; 
-  place-items: center;
-  background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(157, 0, 255, 0.2)); 
-  border: 1px solid var(--neon-cyan);
-  color: var(--neon-cyan); 
+.brand:hover img {
+  transform: rotate(360deg) scale(1.16);
+}
+
+.brand-text {
   font-family: 'Orbitron', sans-serif;
-  font-weight: 900; 
+  font-weight: 900;
   font-size: 16px;
-  flex: none; 
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  transition: all 0.3s ease;
-  text-shadow: 0 0 8px var(--neon-cyan);
-}
-
-.slot:hover .slot-number {
-  background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
-  color: #ffffff;
-  border-color: var(--neon-pink);
-  box-shadow: 0 0 20px var(--neon-pink);
-  text-shadow: 0 0 10px #ffffff;
-}
-
-.slot-content { min-width: 0; flex: 1; display: grid; gap: 4px; }
-
-.slot-content input { 
-  width: 100%; 
-  border: 0; 
-  outline: 0; 
-  background: transparent; 
-  color: var(--text-main); 
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 17px;
-}
-
-.slot-title { 
-  font-weight: 700; 
-  font-size: 19px; 
-  letter-spacing: 0.6px;
-  color: #ffffff; 
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
-}
-
-.slot-url { 
-  color: var(--text-muted); 
-  font-size: 14px; 
-  font-weight: 600;
-}
-
-.go { 
-  border: 1px solid rgba(255, 255, 255, 0.5); 
-  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple)); 
-  color: #ffffff; 
-  font-family: 'Orbitron', sans-serif;
-  font-weight: 900; 
-  font-size: 13px;
   letter-spacing: 1.5px;
-  padding: 13px 22px;
-  cursor: pointer; 
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  box-shadow: 0 0 18px rgba(0, 240, 255, 0.4);
-  transition: all 0.25s ease;
-  flex: none;
-  text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+  background: linear-gradient(90deg, #ffffff, var(--accent-cyan), var(--accent-pink), var(--accent-gold), #ffffff);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textFlow 3s linear infinite;
 }
 
-.go:hover { 
-  background: linear-gradient(135deg, var(--neon-pink), var(--neon-yellow));
-  color: #000000;
-  box-shadow: 0 0 30px rgba(255, 0, 127, 0.8), 0 0 15px rgba(255, 234, 0, 0.6);
-  transform: scale(1.07);
-  text-shadow: none;
+@keyframes textFlow {
+  to { background-position: 250% center; }
 }
 
-.slot.is-empty .go {
-  opacity: 0.4;
-  cursor: not-allowed;
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(5, 7, 11, 0.85);
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
-footer { 
-  text-align: center; 
-  color: var(--text-muted); 
-  padding: 0 0 45px; 
-  font-size: 14px; 
-  font-weight: 700;
-  letter-spacing: 2px;
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
   font-family: 'Orbitron', sans-serif;
-  border-top: 1px solid rgba(0, 240, 255, 0.2);
-  margin-top: 20px;
-  padding-top: 35px;
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+  font-size: 10.6px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  padding: 9px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  white-space: nowrap;
 }
 
-@media (max-width: 768px) { 
-  .grid { grid-template-columns: 1fr; } 
-  h1 { font-size: 32px; }
-  .control-panel { flex-direction: column; align-items: stretch; }
-  .btn-roblox, .btn-info { font-size: 13px; padding: 15px 20px; }
+.tab-btn:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.tab-btn.active {
+  transform: scale(1.05);
+}
+
+.tab-btn.active[data-tab="home"] {
+  background: var(--accent-green);
+  color: #031209;
+  box-shadow: 0 0 24px rgba(0, 255, 127, 0.65);
+}
+
+.tab-btn.active[data-tab="links"] {
+  background: var(--accent-pink);
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(255, 30, 122, 0.65);
+}
+
+.tab-btn.active[data-tab="roblox"] {
+  background: var(--accent-cyan);
+  color: #031318;
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.65);
+}
+
+.tab-btn.active[data-tab="exploits"] {
+  background: var(--accent-orange);
+  color: #160800;
+  box-shadow: 0 0 24px rgba(255, 107, 0, 0.65);
+}
+
+.tab-btn.active[data-tab="social"] {
+  background: var(--accent-purple);
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.65);
+}
+
+.tab-btn.active[data-tab="settings"] {
+  background: var(--accent-gold);
+  color: #141000;
+  box-shadow: 0 0 24px rgba(255, 208, 0, 0.65);
+}
+
+.lang-select {
+  background: rgba(5, 7, 11, 0.92);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  outline: none;
+}
+
+/* --- CONTAINER PRINCIPALE --- */
+.main-container {
+  width: min(1320px, 95%);
+  margin: 26px auto 46px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: warpReveal 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes warpReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.94);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* ================= SCHEDA 1: HOME ================= */
+.hero-box {
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 44px 36px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 30px;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-box::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -50%;
+  width: 200%; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-pink), var(--accent-purple), var(--accent-gold), transparent);
+  animation: borderSlide 3s linear infinite;
+}
+
+@keyframes borderSlide {
+  0% { transform: translateX(-25%); }
+  100% { transform: translateX(25%); }
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-cyan);
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  padding: 6px 15px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 12px var(--accent-green);
+  animation: radarPulse 1.2s infinite;
+}
+
+@keyframes radarPulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 127, 0.8); }
+  70% { transform: scale(1.25); box-shadow: 0 0 0 13px rgba(0, 255, 127, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 127, 0); }
+}
+
+.hero-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(30px, 4.2vw, 48px);
+  font-weight: 900;
+  line-height: 1.14;
+  margin-bottom: 16px;
+}
+
+.hero-title span {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-pink), var(--accent-purple), var(--accent-gold));
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textFlow 2.8s linear infinite, titleFloat 2.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 22px rgba(0, 229, 255, 0.35));
+}
+
+@keyframes titleFloat {
+  0% { transform: translateY(0px) scale(1); }
+  100% { transform: translateY(-4px) scale(1.04); }
+}
+
+.hero-desc {
+  color: var(--text-muted);
+  font-size: 15.5px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+  max-width: 640px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-action {
+  border: none;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  padding: 14px 22px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.btn-action::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -120%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  transition: left 0.45s ease;
+}
+
+.btn-action:hover::after {
+  left: 120%;
+}
+
+.btn-action:hover {
+  transform: translateY(-5px) scale(1.05);
+}
+
+.btn-emerald {
+  background: var(--accent-green);
+  color: #03130a;
+  box-shadow: 0 10px 28px rgba(0, 255, 127, 0.42);
+}
+
+.btn-cyan {
+  background: rgba(0, 229, 255, 0.14);
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  color: var(--accent-cyan);
+  box-shadow: 0 8px 24px rgba(0, 229, 255, 0.2);
+}
+
+.btn-orange {
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.25), rgba(255, 30, 122, 0.25));
+  border: 1px solid rgba(255, 107, 0, 0.65);
+  color: #ffbe8f;
+  box-shadow: 0 8px 26px rgba(255, 107, 0, 0.28);
+}
+
+.btn-purple {
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  color: #e9d5ff;
+  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.2);
+}
+
+.hero-avatar-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #070a11;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  text-align: center;
+  position: relative;
+}
+
+.avatar-ring-wrap {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  animation: levitate 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes levitate {
+  0% { transform: translateY(0px) rotate(-2deg); }
+  100% { transform: translateY(-14px) rotate(2deg); }
+}
+
+.pulse-ring-wave {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-cyan);
+  animation: waveExpand 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes waveExpand {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
+.avatar-ring-spin {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px dashed var(--accent-cyan);
+  border-bottom-color: var(--accent-pink);
+  animation: spinRing 6s linear infinite;
+}
+
+.avatar-ring-outer {
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 2px dotted var(--accent-gold);
+  animation: spinReverse 10s linear infinite;
+  opacity: 0.85;
+}
+
+.orbit-satellite {
+  position: absolute;
+  inset: -13px;
+  border-radius: 50%;
+  animation: spinRing 3.6s linear infinite;
+  pointer-events: none;
+}
+
+.orbit-satellite::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent-pink);
+  box-shadow: 0 0 18px var(--accent-pink), 0 0 30px var(--accent-cyan);
+  transform: translateX(-50%);
+}
+
+@keyframes spinRing {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  to { transform: rotate(-360deg); }
+}
+
+.hero-avatar {
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #070a11;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  z-index: 1;
+}
+
+.avatar-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--accent-cyan);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.quick-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  opacity: 1;
+  transition: all 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+  animation: cardPopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.quick-card:nth-child(1) { animation-delay: 0.05s; }
+.quick-card:nth-child(2) { animation-delay: 0.12s; }
+.quick-card:nth-child(3) { animation-delay: 0.19s; }
+.quick-card:nth-child(4) { animation-delay: 0.26s; }
+
+.quick-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 229, 255, 0.24);
+}
+
+.quick-card.exploits-card:hover {
+  border-color: var(--accent-orange);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 107, 0, 0.35);
+}
+
+.quick-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.quick-val {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 19px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+/* ================= SCHEDA 2: LINKS (SENZA ANTEPRIME) ================= */
+.links-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  margin-bottom: 24px;
+  backdrop-filter: blur(16px);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 240px;
+  background: rgba(5, 7, 12, 0.9);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.search-input:focus {
+  border-color: var(--accent-pink);
+  box-shadow: 0 0 22px rgba(255, 30, 122, 0.35);
+}
+
+.counter-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-green);
+  background: rgba(0, 255, 127, 0.1);
+  border: 1px solid rgba(0, 255, 127, 0.4);
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+.counter-pill:hover {
+  background: rgba(0, 255, 127, 0.18);
+  transform: scale(1.04);
+}
+
+.counter-pill.off {
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border-subtle);
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+  perspective: 1000px;
+}
+
+.link-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  backdrop-filter: blur(16px);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 1;
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+  animation: cardPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.link-card.selected {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.5), 0 18px 40px rgba(0, 0, 0, 0.8);
+}
+
+.link-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 30, 122, 0.22), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.link-card:hover::before {
+  opacity: 1;
+}
+
+.link-card:hover {
+  border-color: var(--accent-pink);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75), 0 0 30px rgba(255, 30, 122, 0.3);
+}
+
+@keyframes cardPopIn {
+  0% { opacity: 0; transform: translateY(25px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.slot-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--accent-pink);
+  background: rgba(255, 30, 122, 0.14);
+  border: 1px solid rgba(255, 30, 122, 0.38);
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.link-title {
+  font-size: 17.5px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 12px;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.link-url {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  word-break: break-all;
+  margin-top: 7px;
+}
+
+.btn-open-link {
+  border: none;
+  background: linear-gradient(135deg, var(--accent-pink), #9333ea, var(--accent-cyan));
+  background-size: 200% auto;
+  color: #ffffff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  padding: 13px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 6px 20px rgba(255, 30, 122, 0.35);
+}
+
+.btn-open-link:hover {
+  background-position: right center;
+  transform: scale(1.04);
+  box-shadow: 0 10px 28px rgba(255, 30, 122, 0.65);
+}
+
+/* ================= SCHEDE ROBLOX / EXPLOITS / SOCIAL ================= */
+.section-frame-box {
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.section-frame-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.section-frame-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.section-frame-sub {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.section-frame-wrap {
+  margin-top: 16px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #070a12;
+  height: 70vh;
+  min-height: 460px;
+}
+
+.section-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* ================= SCHEDA IMPOSTAZIONI ================= */
+.settings-box {
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 208, 0, 0.28);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings-header {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--accent-gold);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(8, 11, 18, 0.82);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  flex-wrap: wrap;
+}
+
+.setting-info h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.setting-info p {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 580px;
+  line-height: 1.5;
+}
+
+.switch-btn {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.switch-btn.is-active {
+  background: var(--accent-gold);
+  color: #141000;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 24px rgba(255, 208, 0, 0.55);
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  border-top: 1px solid var(--border-subtle);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 980px) {
+  .home-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .navbar {
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+  }
+  .nav-tabs {
+    width: 100%;
+    justify-content: center;
+  }
+  .tab-btn {
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+  .hero-box {
+    grid-template-columns: 1fr;
+    padding: 28px 20px;
+  }
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
 <body>
 
-<canvas id="bg-canvas"></canvas>
+<div class="cyber-grid"></div>
+<canvas id="fx-canvas"></canvas>
+<div class="ambient-aurora"></div>
 
-<header class="container">
-  <img src="1.jpg" alt="Logo Principale" class="top-logo" onerror="this.src='https://placehold.co/200x200/0d0e1c/00f0ff?text=REMAWED10'">
-  
-  <h1 id="mainTitle">REMAWED10 HUB</h1>
-  <p class="subtitle">TUTTI I SITI DI QUESTO HUB. <b>VAI A VISITARLI! ↗️</b> (premi VAI per aprire il sito.)</p>
-
-  <div class="header-buttons">
-    <a href="roblox.html" class="btn-roblox">
-      <span class="hand-icon">🎮</span> VISITA I PROGRESSI DI ROBLOX
-    </a>
-    <a href="i.html" class="btn-info">
-      <span class="hand-icon">🛜</span> SOCIAL
-    </a>
-  </div>
-</header>
-
-<main class="container">
-  <div class="control-panel">
-    <div class="search-box">
-      <input id="search" type="search" placeholder="🔍 Cerca tra i 50 siti...">
+<!-- BARRA DI NAVIGAZIONE -->
+<div class="navbar-wrapper">
+  <nav class="navbar">
+    <div class="brand" onclick="switchTab('home')">
+      <img src="1.jpg" alt="Remawed10" onerror="this.src='https://placehold.co/100x100/0d111a/00e5ff?text=R10'">
+      <span class="brand-text">Remawed10</span>
     </div>
-    
-    <div class="active-counter" id="activeCounterBtn" title="Clicca per disattivare/attivare il conteggio">
-      <span class="status-dot"></span>
-      <span id="activeCountDisplay">ATTIVI: 0 / 50</span>
+
+    <div class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">
+        🏠 <span data-i18n="nav_home">HOME</span>
+      </button>
+      <button class="tab-btn" data-tab="links" onclick="switchTab('links')">
+        🔗 <span data-i18n="nav_links">LINKS</span>
+      </button>
+      <button class="tab-btn" data-tab="roblox" onclick="handleSectionClick('roblox', 'roblox.html')">
+        🎮 <span data-i18n="nav_roblox">PROGRESSI ROBLOX</span>
+      </button>
+      <button class="tab-btn" data-tab="exploits" onclick="handleSectionClick('exploits', 'exploits.html')">
+        ⚡ <span data-i18n="nav_exploits">EXPLOITS ROBLOX</span>
+      </button>
+      <button class="tab-btn" data-tab="social" onclick="handleSectionClick('social', 'i.html')">
+        🛜 <span data-i18n="nav_social">SOCIAL</span>
+      </button>
+      <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">
+        ⚙️ <span data-i18n="nav_settings">IMPOSTAZIONI</span>
+      </button>
     </div>
-  </div>
 
-  <section class="grid" id="grid">
-    <!-- Slot 1 -->
-    <article class="slot is-active">
-      <div class="slot-number">1</div>
-      <div class="slot-content">
-        <input class="slot-title" type="text" placeholder="Titolo del sito 1" aria-label="Titolo sito 1" value="remawed10 food menu editor" readonly>
-        <input class="slot-url" type="url" placeholder="https://esempio.it" aria-label="Link sito 1" value="https://remastfe10.github.io/remawed10menueditor/" readonly>
-      </div>
-      <button class="go" type="button">VAI ↗️</button>
-    </article>
+    <select id="langSelector" class="lang-select" aria-label="Language" onchange="changeLanguageManual(this.value)">
+      <option value="auto">🌐 AUTO</option>
+      <option value="it">🇮🇹 IT</option>
+      <option value="en">🇬🇧 EN</option>
+      <option value="es">🇪🇸 ES</option>
+      <option value="fr">🇫🇷 FR</option>
+      <option value="pt">🇧🇷 PT</option>
+      <option value="de">🇩🇪 DE</option>
+      <option value="ru">🇷🇺 RU</option>
+      <option value="ja">🇯🇵 JA</option>
+      <option value="ko">🇰🇷 KO</option>
+      <option value="zh">🇨🇳 ZH</option>
+      <option value="ar">🇸🇦 AR</option>
+      <option value="tr">🇹🇷 TR</option>
+      <option value="pl">🇵🇱 PL</option>
+    </select>
+  </nav>
+</div>
 
-    <!-- Slot 2 -->
-    <article class="slot is-active">
-      <div class="slot-number">2</div>
-      <div class="slot-content">
-        <input class="slot-title" type="text" placeholder="Titolo del sito 2" aria-label="Titolo sito 2" value="SCARICA PROGRAMMI WINDOWS DI QUESTO HUB" readonly>
-        <input class="slot-url" type="url" placeholder="https://esempio.it" aria-label="Link sito 2" value="https://remastfe10.github.io/REMAWED10-DOWNLOAD-WINDOWS/" readonly>
-      </div>
-      <button class="go" type="button">VAI ↗️</button>
-    </article>
+<main class="main-container">
 
-    <!-- Slot 3 -->
-    <article class="slot is-active">
-      <div class="slot-number">3</div>
-      <div class="slot-content">
-        <input class="slot-title" type="text" placeholder="Titolo del sito 3" aria-label="Titolo sito 3" value="REMAWED10 MOBILE .HTML CODER" readonly>
-        <input class="slot-url" type="url" placeholder="https://esempio.it" aria-label="Link sito 3" value="https://remastfe10.github.io/mobilecoderremawed10/" readonly>
+  <!-- ==================== SCHEDA 1: HOME ==================== -->
+  <section id="tab-home" class="tab-panel active">
+    <div class="hero-box">
+      <div>
+        <div class="status-badge">
+          <span class="pulse-dot"></span> Remawed10
+        </div>
+        <h1 class="hero-title"><span data-i18n="hero_welcome">BENVENUTO SU</span> <span>Remawed10</span></h1>
+        <p class="hero-desc" data-i18n="hero_desc">
+          Benvenuto nella pagina ufficiale di Remawed10: qui trovi tutti i suoi link ufficiali, i progressi su Roblox e gli exploits Roblox, proprio dove il progetto ha avuto origine. Clicca sui social per seguirci anche lì e unisciti alla community su Discord per restare sempre aggiornato.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-action btn-emerald" onclick="switchTab('links')">
+            🔗 <span data-i18n="btn_links">LINKS</span>
+          </button>
+          <button class="btn-action btn-cyan" onclick="handleSectionClick('roblox', 'roblox.html')">
+            🎮 <span data-i18n="btn_roblox">PROGRESSI ROBLOX</span>
+          </button>
+          <button class="btn-action btn-orange" onclick="handleSectionClick('exploits', 'exploits.html')">
+            ⚡ <span data-i18n="btn_exploits">EXPLOITS ROBLOX</span>
+          </button>
+          <button class="btn-action btn-purple" onclick="handleSectionClick('social', 'i.html')">
+            🛜 <span data-i18n="btn_social">SOCIAL</span>
+          </button>
+        </div>
       </div>
-      <button class="go" type="button">VAI ↗️</button>
-    </article>
+
+      <div class="hero-avatar-card">
+        <div class="avatar-ring-wrap">
+          <div class="pulse-ring-wave"></div>
+          <div class="orbit-satellite"></div>
+          <div class="avatar-ring-outer"></div>
+          <div class="avatar-ring-spin"></div>
+          <img src="1.jpg" alt="Logo Remawed10" class="hero-avatar" onerror="this.src='https://placehold.co/200x200/070a11/00e5ff?text=R10'">
+        </div>
+        <div class="avatar-tag">#Remawed10</div>
+      </div>
+    </div>
+
+    <div class="home-grid">
+      <div class="quick-card" onclick="switchTab('links')">
+        <div class="quick-label" data-i18n="card_links_lbl">SCHEDA LINKS</div>
+        <div class="quick-val" id="homeActiveCount">SLOT ATTIVI: 3</div>
+      </div>
+      <div class="quick-card" onclick="handleSectionClick('roblox', 'roblox.html')">
+        <div class="quick-label" data-i18n="card_roblox_lbl">ROBLOX</div>
+        <div class="quick-val" style="color: var(--accent-cyan);" data-i18n="card_roblox_val">PROGRESSI</div>
+      </div>
+      <div class="quick-card exploits-card" onclick="handleSectionClick('exploits', 'exploits.html')">
+        <div class="quick-label" data-i18n="card_exploits_lbl">EXPLOITS</div>
+        <div class="quick-val" style="color: #ff944d;" data-i18n="card_exploits_val">EXPLOITS ROBLOX</div>
+      </div>
+      <div class="quick-card" onclick="handleSectionClick('social', 'i.html')">
+        <div class="quick-label" data-i18n="card_social_lbl">SOCIAL</div>
+        <div class="quick-val" style="color: #d8b4fe;" data-i18n="card_social_val">SOCIAL</div>
+      </div>
+    </div>
   </section>
+
+  <!-- ==================== SCHEDA 2: LINKS (SENZA ANTEPRIME) ==================== -->
+  <section id="tab-links" class="tab-panel">
+    <div class="links-toolbar">
+      <input type="search" id="searchInput" class="search-input" placeholder="🔍 Cerca tra i siti...">
+      <div class="counter-pill" id="counterToggle" title="Clicca per attivare/disattivare il contatore">
+        <span class="pulse-dot"></span>
+        <span id="counterText">SLOT ATTIVI: 3</span>
+      </div>
+    </div>
+
+    <div class="links-grid" id="linksGrid">
+      <!-- Slot 1 -->
+      <article class="link-card" style="animation-delay: 0.05s;" data-slot="1" data-title="remawed10 food menu editor" data-url="https://remastfe10.github.io/remawed10menueditor/" onclick="selectSingleCard(this)">
+        <div>
+          <span class="slot-badge">SLOT #01</span>
+          <h3 class="link-title">remawed10 food menu editor</h3>
+          <p class="link-url">https://remastfe10.github.io/remawed10menueditor/</p>
+        </div>
+        <button class="btn-open-link" onclick="event.stopPropagation(); selectSingleCard(this.closest('.link-card')); openDirectLink('https://remastfe10.github.io/remawed10menueditor/')" data-i18n="open_site">APRI LINK ↗️</button>
+      </article>
+
+      <!-- Slot 2 -->
+      <article class="link-card" style="animation-delay: 0.12s;" data-slot="2" data-title="SCARICA PROGRAMMI WINDOWS" data-url="https://remastfe10.github.io/REMAWED10-DOWNLOAD-WINDOWS/" onclick="selectSingleCard(this)">
+        <div>
+          <span class="slot-badge">SLOT #02</span>
+          <h3 class="link-title">SCARICA PROGRAMMI WINDOWS</h3>
+          <p class="link-url">https://remastfe10.github.io/REMAWED10-DOWNLOAD-WINDOWS/</p>
+        </div>
+        <button class="btn-open-link" onclick="event.stopPropagation(); selectSingleCard(this.closest('.link-card')); openDirectLink('https://remastfe10.github.io/REMAWED10-DOWNLOAD-WINDOWS/')" data-i18n="open_site">APRI LINK ↗️</button>
+      </article>
+
+      <!-- Slot 3 -->
+      <article class="link-card" style="animation-delay: 0.19s;" data-slot="3" data-title="REMAWED10 MOBILE .HTML CODER" data-url="https://remastfe10.github.io/mobilecoderremawed10/" onclick="selectSingleCard(this)">
+        <div>
+          <span class="slot-badge">SLOT #03</span>
+          <h3 class="link-title">REMAWED10 MOBILE .HTML CODER</h3>
+          <p class="link-url">https://remastfe10.github.io/mobilecoderremawed10/</p>
+        </div>
+        <button class="btn-open-link" onclick="event.stopPropagation(); selectSingleCard(this.closest('.link-card')); openDirectLink('https://remastfe10.github.io/mobilecoderremawed10/')" data-i18n="open_site">APRI LINK ↗️</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== SCHEDA 3: PROGRESSI ROBLOX ==================== -->
+  <section id="tab-roblox" class="tab-panel">
+    <div class="section-frame-box">
+      <div class="section-frame-top">
+        <div>
+          <h2 class="section-frame-title" style="color: var(--accent-cyan);">🎮 <span data-i18n="nav_roblox">PROGRESSI ROBLOX</span></h2>
+          <p class="section-frame-sub" data-i18n="section_direct_hint">La disabilitazione anteprime porta direttamente al link quando è attiva.</p>
+        </div>
+        <button class="btn-open-link" onclick="openDirectLink('roblox.html')" data-i18n="open_site">APRI LINK ↗️</button>
+      </div>
+      <div class="section-frame-wrap">
+        <iframe src="roblox.html" title="Progressi Roblox" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCHEDA 4: EXPLOITS ROBLOX ==================== -->
+  <section id="tab-exploits" class="tab-panel">
+    <div class="section-frame-box">
+      <div class="section-frame-top">
+        <div>
+          <h2 class="section-frame-title" style="color: #ff944d;">⚡ <span data-i18n="nav_exploits">EXPLOITS ROBLOX</span></h2>
+          <p class="section-frame-sub" data-i18n="section_direct_hint">La disabilitazione anteprime porta direttamente al link quando è attiva.</p>
+        </div>
+        <button class="btn-open-link" onclick="openDirectLink('exploits.html')" data-i18n="open_site">APRI LINK ↗️</button>
+      </div>
+      <div class="section-frame-wrap">
+        <iframe src="exploits.html" title="Exploits Roblox" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCHEDA 5: SOCIAL ==================== -->
+  <section id="tab-social" class="tab-panel">
+    <div class="section-frame-box">
+      <div class="section-frame-top">
+        <div>
+          <h2 class="section-frame-title" style="color: #d8b4fe;">🛜 <span data-i18n="nav_social">SOCIAL</span></h2>
+          <p class="section-frame-sub" data-i18n="section_direct_hint">La disabilitazione anteprime porta direttamente al link quando è attiva.</p>
+        </div>
+        <button class="btn-open-link" onclick="openDirectLink('i.html')" data-i18n="open_site">APRI LINK ↗️</button>
+      </div>
+      <div class="section-frame-wrap">
+        <iframe src="i.html" title="Social Remawed10" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCHEDA 6: IMPOSTAZIONI ==================== -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="settings-box">
+      <h2 class="settings-header">⚙️ <span data-i18n="settings_title">IMPOSTAZIONI</span></h2>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <h3 data-i18n="disable_previews_title">DISABILITA ANTEPRIME (LINK DIRETTI)</h3>
+          <p data-i18n="disable_previews_desc">
+            Attivo per impostazione predefinita: nasconde le anteprime e ti porta direttamente ai link. Puoi disattivarlo per vedere le anteprime.
+          </p>
+        </div>
+
+        <button id="togglePreviewsBtn" class="switch-btn is-active" onclick="toggleDisablePreviews()">
+          <span id="previewBtnIcon">🔗</span>
+          <span id="previewBtnText" data-i18n="previews_disabled_on">DISABILITA ANTEPRIME: ATTIVO</span>
+        </button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <h3 data-i18n="disable_anim_title">DISABILITA ANIMAZIONI SCHERMO</h3>
+          <p data-i18n="disable_anim_desc">
+            Rimuove tutte le animazioni, particelle, onde d'urto, griglie in movimento e transizioni su tutto lo schermo lasciando tutti gli elementi visibili.
+          </p>
+        </div>
+
+        <button id="toggleAnimationsBtn" class="switch-btn" onclick="toggleScreenAnimations()">
+          <span id="animBtnIcon">✨</span>
+          <span id="animBtnText" data-i18n="anim_enabled">ANIMAZIONI ATTIVE</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<footer>⚡ REMAWED10 HUB • VIBRANT GAMING EDITION • I LINK SI APRONO IN UNA NUOVA SCHEDA ⚡</footer>
+<footer>
+  ⚡ Remawed10 ⚡
+</footer>
 
 <script>
-// --- AUDIO SYNTHESIZER (Web Audio API) ---
+const translations = {
+  it: {
+    nav_home: "HOME",
+    nav_links: "LINKS",
+    nav_roblox: "PROGRESSI ROBLOX",
+    nav_exploits: "EXPLOITS ROBLOX",
+    nav_social: "SOCIAL",
+    nav_settings: "IMPOSTAZIONI",
+    hero_welcome: "BENVENUTO SU",
+    hero_desc: "Benvenuto nella pagina ufficiale di Remawed10: qui trovi tutti i suoi link ufficiali, i progressi su Roblox e gli exploits Roblox, proprio dove il progetto ha avuto origine. Clicca sui social per seguirci anche lì e unisciti alla community su Discord per restare sempre aggiornato.",
+    btn_links: "LINKS",
+    btn_roblox: "PROGRESSI ROBLOX",
+    btn_exploits: "EXPLOITS ROBLOX",
+    btn_social: "SOCIAL",
+    card_links_lbl: "SCHEDA LINKS",
+    card_roblox_lbl: "ROBLOX",
+    card_roblox_val: "PROGRESSI",
+    card_exploits_lbl: "EXPLOITS",
+    card_exploits_val: "EXPLOITS ROBLOX",
+    card_social_lbl: "SOCIAL",
+    card_social_val: "SOCIAL",
+    search_ph: "🔍 Cerca tra i siti...",
+    active_slots: "SLOT ATTIVI",
+    counter_off: "CONTEGGIO OFF",
+    open_site: "APRI LINK ↗️",
+    section_direct_hint: "La disabilitazione anteprime porta direttamente al link quando è attiva.",
+    settings_title: "IMPOSTAZIONI",
+    disable_previews_title: "DISABILITA ANTEPRIME (LINK DIRETTI)",
+    disable_previews_desc: "Attivo per impostazione predefinita: nasconde le anteprime e ti porta direttamente ai link. Puoi disattivarlo per vedere le anteprime.",
+    previews_disabled_on: "DISABILITA ANTEPRIME: ATTIVO",
+    previews_disabled_off: "DISABILITA ANTEPRIME: DISATTIVO",
+    disable_anim_title: "DISABILITA ANIMAZIONI SCHERMO",
+    disable_anim_desc: "Rimuove tutte le animazioni, particelle, onde d'urto, griglie in movimento e transizioni su tutto lo schermo lasciando tutti gli elementi visibili.",
+    anim_enabled: "ANIMAZIONI ATTIVE",
+    anim_disabled: "ANIMAZIONI DISABILITATE"
+  },
+  en: {
+    nav_home: "HOME",
+    nav_links: "LINKS",
+    nav_roblox: "ROBLOX PROGRESS",
+    nav_exploits: "ROBLOX EXPLOITS",
+    nav_social: "SOCIAL",
+    nav_settings: "SETTINGS",
+    hero_welcome: "WELCOME TO",
+    hero_desc: "Welcome to the official Remawed10 page: here you will find all official links, Roblox progress, and Roblox exploits, right where the project began. Click the social channels to follow us there too and join the Discord community to stay updated.",
+    btn_links: "LINKS",
+    btn_roblox: "ROBLOX PROGRESS",
+    btn_exploits: "ROBLOX EXPLOITS",
+    btn_social: "SOCIAL",
+    card_links_lbl: "LINKS TAB",
+    card_roblox_lbl: "ROBLOX",
+    card_roblox_val: "PROGRESS",
+    card_exploits_lbl: "EXPLOITS",
+    card_exploits_val: "ROBLOX EXPLOITS",
+    card_social_lbl: "SOCIAL",
+    card_social_val: "SOCIAL",
+    search_ph: "🔍 Search sites...",
+    active_slots: "ACTIVE SLOTS",
+    counter_off: "COUNTER OFF",
+    open_site: "OPEN LINK ↗️",
+    section_direct_hint: "Disable previews takes you straight to the link when enabled.",
+    settings_title: "SETTINGS",
+    disable_previews_title: "DISABLE PREVIEWS (DIRECT LINKS)",
+    disable_previews_desc: "Enabled by default: hides previews and takes you straight to the links. Turn it off to show previews.",
+    previews_disabled_on: "DISABLE PREVIEWS: ON",
+    previews_disabled_off: "DISABLE PREVIEWS: OFF",
+    disable_anim_title: "DISABLE SCREEN ANIMATIONS",
+    disable_anim_desc: "Removes all animations, particles, shockwaves, moving grids, and transitions across the screen while keeping every element visible.",
+    anim_enabled: "ANIMATIONS ENABLED",
+    anim_disabled: "ANIMATIONS DISABLED"
+  },
+  es: {
+    nav_home: "INICIO",
+    nav_links: "ENLACES",
+    nav_roblox: "PROGRESO ROBLOX",
+    nav_exploits: "EXPLOITS ROBLOX",
+    nav_social: "SOCIAL",
+    nav_settings: "AJUSTES",
+    hero_welcome: "BIENVENIDO A",
+    hero_desc: "Bienvenido a la página oficial de Remawed10: aquí encuentras todos sus enlaces oficiales, el progreso en Roblox y los exploits de Roblox, justo donde nació el proyecto. Haz clic en las redes sociales para seguirnos allí y únete a Discord para mantenerte al día.",
+    btn_links: "ENLACES",
+    btn_roblox: "PROGRESO ROBLOX",
+    btn_exploits: "EXPLOITS ROBLOX",
+    btn_social: "SOCIAL",
+    card_links_lbl: "PESTAÑA ENLACES",
+    card_roblox_lbl: "ROBLOX",
+    card_roblox_val: "PROGRESO",
+    card_exploits_lbl: "EXPLOITS",
+    card_exploits_val: "EXPLOITS ROBLOX",
+    card_social_lbl: "SOCIAL",
+    card_social_val: "SOCIAL",
+    search_ph: "🔍 Buscar sitios...",
+    active_slots: "SLOTS ACTIVOS",
+    counter_off: "CONTADOR OFF",
+    open_site: "ABRIR ENLACE ↗️",
+    section_direct_hint: "Desactivar vistas previas lleva directo al enlace cuando está activado.",
+    settings_title: "AJUSTES",
+    disable_previews_title: "DESACTIVAR VISTAS PREVIAS (ENLACES DIRECTOS)",
+    disable_previews_desc: "Activado por defecto: oculta las vistas previas y te lleva directo a los enlaces. Desactívalo para ver las vistas previas.",
+    previews_disabled_on: "DESACTIVAR VISTAS PREVIAS: ACTIVO",
+    previews_disabled_off: "DESACTIVAR VISTAS PREVIAS: INACTIVO",
+    disable_anim_title: "DESACTIVAR ANIMACIONES DE PANTALLA",
+    disable_anim_desc: "Elimina todas las animaciones, partículas, ondas de choque, cuadrículas y transiciones en toda la pantalla manteniendo todo visible.",
+    anim_enabled: "ANIMACIONES ACTIVADAS",
+    anim_disabled: "ANIMACIONES DESACTIVADAS"
+  },
+  fr: {
+    nav_home: "ACCUEIL",
+    nav_links: "LIENS",
+    nav_roblox: "PROGRÈS ROBLOX",
+    nav_exploits: "EXPLOITS ROBLOX",
+    nav_social: "SOCIAL",
+    nav_settings: "PARAMÈTRES",
+    hero_welcome: "BIENVENUE SUR",
+    hero_desc: "Bienvenue sur la page officielle de Remawed10 : retrouvez ici tous ses liens officiels, sa progression Roblox et ses exploits Roblox, là où le projet a vu le jour. Cliquez sur les réseaux sociaux pour nous suivre aussi là-bas et rejoignez Discord pour rester informé.",
+    btn_links: "LIENS",
+    btn_roblox: "PROGRÈS ROBLOX",
+    btn_exploits: "EXPLOITS ROBLOX",
+    btn_social: "SOCIAL",
+    card_links_lbl: "ONGLET LIENS",
+    card_roblox_lbl: "ROBLOX",
+    card_roblox_val: "PROGRÈS",
+    card_exploits_lbl: "EXPLOITS",
+    card_exploits_val: "EXPLOITS ROBLOX",
+    card_social_lbl: "SOCIAL",
+    card_social_val: "SOCIAL",
+    search_ph: "🔍 Rechercher des sites...",
+    active_slots: "SLOTS ACTIFS",
+    counter_off: "COMPTEUR OFF",
+    open_site: "OUVRIR LE LIEN ↗️",
+    section_direct_hint: "Désactiver les aperçus mène directement au lien lorsqu'il est activé.",
+    settings_title: "PARAMÈTRES",
+    disable_previews_title: "DÉSACTIVER LES APERÇUS (LIENS DIRECTS)",
+    disable_previews_desc: "Activé par défaut : masque les aperçus et mène directement aux liens. Désactivez-le pour afficher les aperçus.",
+    previews_disabled_on: "DÉSACTIVER APERÇUS : ACTIVÉ",
+    previews_disabled_off: "DÉSACTIVER APERÇUS : DÉSACTIVÉ",
+    disable_anim_title: "DÉSACTIVER LES ANIMATIONS D'ÉCRAN",
+    disable_anim_desc: "Supprime toutes les animations, particules, ondes de choc, grilles et transitions sur tout l'écran tout en gardant tout visible.",
+    anim_enabled: "ANIMATIONS ACTIVÉES",
+    anim_disabled: "ANIMATIONS DÉSACTIVÉES"
+  },
+  pt: {
+    nav_home: "INÍCIO",
+    nav_links: "LINKS",
+    nav_roblox: "PROGRESSO ROBLOX",
+    nav_exploits: "EXPLOITS ROBLOX",
+    nav_social: "SOCIAL",
+    nav_settings: "CONFIGURAÇÕES",
+    hero_welcome: "BEM-VINDO AO",
+    hero_desc: "Bem-vindo à página oficial de Remawed10: aqui você encontra todos os links oficiais, o progresso no Roblox e os exploits de Roblox, bem onde o projeto nasceu. Clique nas redes sociais para acompanhar por lá também e entre no Discord para ficar por dentro de tudo.",
+    btn_links: "LINKS",
+    btn_roblox: "PROGRESSO ROBLOX",
+    btn_exploits: "EXPLOITS ROBLOX",
+    btn_social: "SOCIAL",
+    card_links_lbl: "ABA LINKS",
+    card_roblox_lbl: "ROBLOX",
+    card_roblox_val: "PROGRESSO",
+    card_exploits_lbl: "EXPLOITS",
+    card_exploits_val: "EXPLOITS ROBLOX",
+    card_social_lbl: "SOCIAL",
+    card_social_val: "SOCIAL",
+    search_ph: "🔍 Pesquisar sites...",
+    active_slots: "SLOTS ATIVOS",
+    counter_off: "CONTADOR OFF",
+    open_site: "ABRIR LINK ↗️",
+    section_direct_hint: "Desativar prévias leva direto ao link quando ativado.",
+    settings_title: "CONFIGURAÇÕES",
+    disable_previews_title: "DESATIVAR PRÉVIAS (LINKS DIRETOS)",
+    disable_previews_desc: "Ativado por padrão: oculta as prévias e leva direto aos links. Desative para exibir as prévias.",
+    previews_disabled_on: "DESATIVAR PRÉVIAS: ATIVO",
+    previews_disabled_off: "DESATIVAR PRÉVIAS: INATIVO",
+    disable_anim_title: "DESATIVAR ANIMAÇÕES DA TELA",
+    disable_anim_desc: "Remove todas as animações, partículas, ondas de choque, grades e transições na tela mantendo tudo visível.",
+    anim_enabled: "ANIMAÇÕES ATIVADAS",
+    anim_disabled: "ANIMAÇÕES DESATIVADAS"
+  },
+  de: {
+    nav_home: "START",
+    nav_links: "LINKS",
+    nav_roblox: "ROBLOX FORTSCHRITT",
+    nav_exploits: "ROBLOX EXPLOITS",
+    nav_social: "SOCIAL",
+    nav_settings: "EINSTELLUNGEN",
+    hero_welcome: "WILLKOMMEN BEI",
+    hero_desc: "Willkommen auf der offiziellen Seite von Remawed10: Hier findest du alle offiziellen Links, Roblox-Fortschritte und Roblox-Exploits – genau dort, wo das Projekt entstanden ist. Klicke auf Social Media, um uns dort zu folgen, und tritt Discord bei, um auf dem Laufenden zu bleiben.",
+    btn_links: "LINKS",
+    btn_roblox: "ROBLOX FORTSCHRITT",
+    btn_exploits: "ROBLOX EXPLOITS",
+    btn_social: "SOCIAL",
+    card_links_lbl: "LINKS TAB",
+    card_roblox_lbl: "ROBLOX",
+    card_roblox_val: "FORTSCHRITT",
+    card_exploits_lbl: "EXPLOITS",
+    card_exploits_val: "ROBLOX EXPLOITS",
+    card_social_lbl: "SOCIAL",
+    card_social_val: "SOCIAL",
+    search_ph: "🔍 Seiten suchen...",
+    active_slots: "AKTIVE SLOTS",
+    counter_off: "ZÄHLER AUS",
+    open_site: "LINK ÖFFNEN ↗️",
+    section_direct_hint: "Vorschauen deaktivieren führt bei Aktivierung direkt zum Link.",
+    settings_title: "EINSTELLUNGEN",
+    disable_previews_title: "VORSCHAU DEAKTIVIEREN (DIREKTLINKS)",
+    disable_previews_desc: "Standardmäßig aktiv: blendet Vorschauen aus und führt direkt zu den Links. Zum Anzeigen der Vorschauen deaktivieren.",
+    previews_disabled_on: "VORSCHAU DEAKTIVIEREN: EIN",
+    previews_disabled_off: "VORSCHAU DEAKTIVIEREN: AUS",
+    disable_anim_title: "BILDSCHIRMANIMATIONEN DEAKTIVIEREN",
+    disable_anim_desc: "Entfernt alle Animationen, Partikel, Schockwellen, Raster und Übergänge auf dem gesamten Bildschirm, während alles sichtbar bleibt.",
+    anim_enabled: "ANIMATIONEN AKTIV",
+    anim_disabled: "ANIMATIONEN DEAKTIVIERT"
+  },
+  ru: {
+    nav_home: "ГЛАВНАЯ",
+    nav_links: "ССЫЛКИ",
+    nav_roblox: "ПРОГРЕСС ROBLOX",
+    nav_exploits: "EXPLOITS ROBLOX",
+    nav_social: "СОЦСЕТИ",
+    nav_settings: "НАСТРОЙКИ",
+    hero_welcome: "ДОБРО ПОЖАЛОВАТЬ В",
+    hero_desc: "Добро пожаловать на официальную страницу Remawed10: здесь собраны все официальные ссылки, прогресс в Roblox и эксплойты Roblox — именно там, откуда всё началось. Переходите в соцсети, чтобы следить за обновлениями, и вступайте в Discord.",
+    btn_links: "ССЫЛКИ",
+    btn_roblox: "ПРОГРЕСС ROBLOX",
+    btn_exploits: "EXPLOITS ROBLOX",
+    btn_social: "СОЦСЕТИ",
+    card_links_lbl: "ВКЛАДКА ССЫЛОК",
+    card_roblox_lbl: "ROBLOX",
+    card_roblox_val: "ПРОГРЕСС",
+    card_exploits_lbl: "EXPLOITS",
+    card_exploits_val: "EXPLOITS ROBLOX",
+    card_social_lbl: "СОЦСЕТИ",
+    card_social_val: "СОЦСЕТИ",
+    search_ph: "🔍 Поиск сайтов...",
+    active_slots: "АКТИВНЫЕ СЛОТЫ",
+    counter_off: "СЧЁТЧИК ВЫКЛ",
+    open_site: "ОТКРЫТЬ ССЫЛКУ ↗️",
+    section_direct_hint: "Отключение превью ведёт сразу по ссылке, когда включено.",
+    settings_title: "НАСТРОЙКИ",
+    disable_previews_title: "ОТКЛЮЧИТЬ ПРЕВЬЮ (ПРЯМЫЕ ССЫЛКИ)",
+    disable_previews_desc: "Включено по умолчанию: скрывает превью и открывает ссылки напрямую. Выключите, чтобы показывать превью.",
+    previews_disabled_on: "ОТКЛЮЧЕНИЕ ПРЕВЬЮ: ВКЛ",
+    previews_disabled_off: "ОТКЛЮЧЕНИЕ ПРЕВЬЮ: ВЫКЛ",
+    disable_anim_title: "ОТКЛЮЧИТЬ АНИМАЦИИ ЭКРАНА",
+    disable_anim_desc: "Убирает все анимации, частицы, волны, сетки и переходы по всему экрану, сохраняя видимость всех элементов.",
+    anim_enabled: "АНИМАЦИИ ВКЛЮЧЕНЫ",
+    anim_disabled: "АНИМАЦИИ ОТКЛЮЧЕНЫ"
+  },
+  ja: {
+    nav_home: "ホーム",
+    nav_links: "リンク",
+    nav_roblox: "ROBLOX 進捗",
+    nav_exploits: "ROBLOX EXPLOITS",
+    nav_social: "ソーシャル",
+    nav_settings: "設定",
+    hero_welcome: "ようこそ",
+    hero_desc: "Remawed10 の公式ページへようこそ。ここには公式リンク、Roblox の進捗、Roblox Exploits など、すべての原点があります。SNS をクリックしてフォローし、Discord コミュニティにも参加して最新情報をチェックしてください。",
+    btn_links: "リンク",
+    btn_roblox: "ROBLOX 進捗",
+    btn_exploits: "ROBLOX EXPLOITS",
+    btn_social: "ソーシャル",
+    card_links_lbl: "リンクタブ",
+    card_roblox_lbl: "ROBLOX",
+    card_roblox_val: "進捗",
+    card_exploits_lbl: "EXPLOITS",
+    card_exploits_val: "ROBLOX EXPLOITS",
+    card_social_lbl: "ソーシャル",
+    card_social_val: "ソーシャル",
+    search_ph: "🔍 サイトを検索...",
+    active_slots: "有効スロット",
+    counter_off: "カウンター停止",
+    open_site: "リンクを開く ↗️",
+    section_direct_hint: "プレビュー無効化がオンのときはリンクへ直接移動します。",
+    settings_title: "設定",
+    disable_previews_title: "プレビューを無効化（ダイレクトリンク）",
+    disable_previews_desc: "初期設定でオン：プレビューを非表示にしてリンクへ直接移動します。プレビューを表示するにはオフにしてください。",
+    previews_disabled_on: "プレビュー無効化：オン",
+    previews_disabled_off: "プレビュー無効化：オフ",
+    disable_anim_title: "画面アニメーションを無効化",
+    disable_anim_desc: "画面全体のアニメーション、パーティクル、衝撃波、グリッド、トランジションを停止し、すべての要素を表示したままにします。",
+    anim_enabled: "アニメーション有効",
+    anim_disabled: "アニメーション無効"
+  },
+  ko: {
+    nav_home: "홈",
+    nav_links: "링크",
+    nav_roblox: "ROBLOX 진행상황",
+    nav_exploits: "ROBLOX EXPLOITS",
+    nav_social: "소셜",
+    nav_settings: "설정",
+    hero_welcome: "환영합니다",
+    hero_desc: "Remawed10 공식 페이지에 오신 것을 환영합니다. 이곳에서 모든 공식 링크와 Roblox 진행상황, Roblox Exploits 등 프로젝트가 시작된 곳을 확인할 수 있습니다. 소셜 채널을 눌러 팔로우하고 Discord 커뮤니티에도 참여해 소식을 받아보세요.",
+    btn_links: "링크",
+    btn_roblox: "ROBLOX 진행상황",
+    btn_exploits: "ROBLOX EXPLOITS",
+    btn_social: "소셜",
+    card_links_lbl: "링크 탭",
+    card_roblox_lbl: "ROBLOX",
+    card_roblox_val: "진행상황",
+    card_exploits_lbl: "EXPLOITS",
+    card_exploits_val: "ROBLOX EXPLOITS",
+    card_social_lbl: "소셜",
+    card_social_val: "소셜",
+    search_ph: "🔍 사이트 검색...",
+    active_slots: "활성 슬롯",
+    counter_off: "카운터 꺼짐",
+    open_site: "링크 열기 ↗️",
+    section_direct_hint: "미리보기 끄기가 켜져 있으면 링크로 바로 이동합니다.",
+    settings_title: "설정",
+    disable_previews_title: "미리보기 끄기 (바로 이동)",
+    disable_previews_desc: "기본값 켜짐: 미리보기를 숨기고 링크로 바로 이동합니다. 미리보기를 보려면 끄세요.",
+    previews_disabled_on: "미리보기 끄기: 켜짐",
+    previews_disabled_off: "미리보기 끄기: 꺼짐",
+    disable_anim_title: "화면 애니메이션 비활성화",
+    disable_anim_desc: "모든 항목을 보이게 유지하면서 전체 화면의 애니메이션, 파티클, 충격파, 그리드 및 전환 효과를 제거합니다.",
+    anim_enabled: "애니메이션 켜짐",
+    anim_disabled: "애니메이션 꺼짐"
+  },
+  zh: {
+    nav_home: "主页",
+    nav_links: "链接",
+    nav_roblox: "ROBLOX 进度",
+    nav_exploits: "ROBLOX EXPLOITS",
+    nav_social: "社交",
+    nav_settings: "设置",
+    hero_welcome: "欢迎来到",
+    hero_desc: "欢迎来到 Remawed10 官方页面：这里汇集了所有官方链接、Roblox 进度和 Roblox Exploits，正是这个项目诞生的起点。点击社交媒体关注我们，并加入 Discord 社区获取最新动态。",
+    btn_links: "链接",
+    btn_roblox: "ROBLOX 进度",
+    btn_exploits: "ROBLOX EXPLOITS",
+    btn_social: "社交",
+    card_links_lbl: "链接标签",
+    card_roblox_lbl: "ROBLOX",
+    card_roblox_val: "进度",
+    card_exploits_lbl: "EXPLOITS",
+    card_exploits_val: "ROBLOX EXPLOITS",
+    card_social_lbl: "社交",
+    card_social_val: "社交",
+    search_ph: "🔍 搜索网站...",
+    active_slots: "活跃槽位",
+    counter_off: "计数已关闭",
+    open_site: "打开链接 ↗️",
+    section_direct_hint: "启用禁用预览时将直接跳转到链接。",
+    settings_title: "设置",
+    disable_previews_title: "禁用预览（直达链接）",
+    disable_previews_desc: "默认开启：隐藏预览并直接跳转到链接。如需显示预览请关闭此项。",
+    previews_disabled_on: "禁用预览：已开启",
+    previews_disabled_off: "禁用预览：已关闭",
+    disable_anim_title: "禁用屏幕动画",
+    disable_anim_desc: "移除整个屏幕上的所有动画、粒子、冲击波、网格和过渡效果，同时保持所有元素可见。",
+    anim_enabled: "动画已启用",
+    anim_disabled: "动画已禁用"
+  },
+  ar: {
+    nav_home: "الرئيسية",
+    nav_links: "الروابط",
+    nav_roblox: "تقدم روبلوكس",
+    nav_exploits: "EXPLOITS ROBLOX",
+    nav_social: "التواصل",
+    nav_settings: "الإعدادات",
+    hero_welcome: "مرحباً بك في",
+    hero_desc: "مرحباً بك في الصفحة الرسمية لـ Remawed10: هنا تجد جميع الروابط الرسمية وتقدم روبلوكس وإكسبلويت روبلوكس، من حيث انطلق المشروع. اضغط على منصات التواصل لمتابعتنا هناك وانضم إلى مجتمع ديسكورد للبقاء على اطلاع دائم.",
+    btn_links: "الروابط",
+    btn_roblox: "تقدم روبلوكس",
+    btn_exploits: "EXPLOITS ROBLOX",
+    btn_social: "التواصل",
+    card_links_lbl: "قسم الروابط",
+    card_roblox_lbl: "ROBLOX",
+    card_roblox_val: "التقدم",
+    card_exploits_lbl: "EXPLOITS",
+    card_exploits_val: "EXPLOITS ROBLOX",
+    card_social_lbl: "التواصل",
+    card_social_val: "التواصل",
+    search_ph: "🔍 ابحث في المواقع...",
+    active_slots: "الروابط النشطة",
+    counter_off: "العداد متوقف",
+    open_site: "فتح الرابط ↗️",
+    section_direct_hint: "تعطيل المعاينات ينقلك مباشرة إلى الرابط عند التفعيل.",
+    settings_title: "الإعدادات",
+    disable_previews_title: "تعطيل المعاينات (روابط مباشرة)",
+    disable_previews_desc: "مفعّل افتراضياً: يخفي المعاينات وينقلك مباشرة إلى الروابط. أوقفه لإظهار المعاينات.",
+    previews_disabled_on: "تعطيل المعاينات: مفعّل",
+    previews_disabled_off: "تعطيل المعاينات: متوقف",
+    disable_anim_title: "تعطيل حركات الشاشة",
+    disable_anim_desc: "يزيل جميع الحركات والجسيمات والموجات والشبكات والانتقالات في كامل الشاشة مع إبقاء جميع العناصر ظاهرة.",
+    anim_enabled: "الحركات مفعلة",
+    anim_disabled: "الحركات معطلة"
+  },
+  tr: {
+    nav_home: "ANA SAYFA",
+    nav_links: "LİNKLER",
+    nav_roblox: "ROBLOX İLERLEME",
+    nav_exploits: "ROBLOX EXPLOITS",
+    nav_social: "SOSYAL",
+    nav_settings: "AYARLAR",
+    hero_welcome: "HOŞ GELDİNİZ",
+    hero_desc: "Remawed10 resmi sayfasına hoş geldiniz: tüm resmi linkleri, Roblox ilerlemesini ve Roblox exploits içeriklerini projenin doğduğu yerde bulabilirsiniz. Bizi sosyal medyada takip etmek için sosyal bağlantılara tıklayın ve güncel kalmak için Discord topluluğuna katılın.",
+    btn_links: "LİNKLER",
+    btn_roblox: "ROBLOX İLERLEME",
+    btn_exploits: "ROBLOX EXPLOITS",
+    btn_social: "SOSYAL",
+    card_links_lbl: "LİNKLER SEKMESİ",
+    card_roblox_lbl: "ROBLOX",
+    card_roblox_val: "İLERLEME",
+    card_exploits_lbl: "EXPLOITS",
+    card_exploits_val: "ROBLOX EXPLOITS",
+    card_social_lbl: "SOSYAL",
+    card_social_val: "SOSYAL",
+    search_ph: "🔍 Sitelerde ara...",
+    active_slots: "AKTİF SLOTLAR",
+    counter_off: "SAYAÇ KAPALI",
+    open_site: "LİNKİ AÇ ↗️",
+    section_direct_hint: "Önizlemeleri devre dışı bırak etkinken doğrudan linke götürür.",
+    settings_title: "AYARLAR",
+    disable_previews_title: "ÖNİZLEMELERİ DEVRE DIŞI BIRAK (DOĞRUDAN LİNK)",
+    disable_previews_desc: "Varsayılan olarak açık: önizlemeleri gizler ve doğrudan linklere götürür. Önizlemeleri görmek için kapatın.",
+    previews_disabled_on: "ÖNİZLEME DEVRE DIŞI: AÇIK",
+    previews_disabled_off: "ÖNİZLEME DEVRE DIŞI: KAPALI",
+    disable_anim_title: "EKRAN ANİMASYONLARINI DEVRE DIŞI BIRAK",
+    disable_anim_desc: "Tüm öğeleri görünür tutarak ekrandaki tüm animasyonları, parçacıkları, şok dalgalarını, ızgaraları ve geçişleri kaldırır.",
+    anim_enabled: "ANİMASYONLAR AÇIK",
+    anim_disabled: "ANİMASYONLAR KAPALI"
+  },
+  pl: {
+    nav_home: "STRONA GŁÓWNA",
+    nav_links: "LINKI",
+    nav_roblox: "POSTĘP ROBLOX",
+    nav_exploits: "ROBLOX EXPLOITS",
+    nav_social: "SOCIAL",
+    nav_settings: "USTAWIENIA",
+    hero_welcome: "WITAJ W",
+    hero_desc: "Witamy na oficjalnej stronie Remawed10: znajdziesz tu wszystkie oficjalne linki, postępy w Roblox oraz exploity Roblox – dokładnie tam, gdzie narodził się projekt. Kliknij social media, aby śledzić nas również tam, i dołącz do społeczności na Discordzie, aby być na bieżąco.",
+    btn_links: "LINKI",
+    btn_roblox: "POSTĘP ROBLOX",
+    btn_exploits: "ROBLOX EXPLOITS",
+    btn_social: "SOCIAL",
+    card_links_lbl: "ZAKŁADKA LINKI",
+    card_roblox_lbl: "ROBLOX",
+    card_roblox_val: "POSTĘP",
+    card_exploits_lbl: "EXPLOITS",
+    card_exploits_val: "ROBLOX EXPLOITS",
+    card_social_lbl: "SOCIAL",
+    card_social_val: "SOCIAL",
+    search_ph: "🔍 Szukaj stron...",
+    active_slots: "AKTYWNE SLOTY",
+    counter_off: "LICZNIK WYŁ.",
+    open_site: "OTWÓRZ LINK ↗️",
+    section_direct_hint: "Wyłączenie podglądów kieruje od razu do linku, gdy jest włączone.",
+    settings_title: "USTAWIENIA",
+    disable_previews_title: "WYŁĄCZ PODGLĄDY (BEZPOŚREDNIE LINKI)",
+    disable_previews_desc: "Domyślnie włączone: ukrywa podglądy i kieruje od razu do linków. Wyłącz, aby zobaczyć podglądy.",
+    previews_disabled_on: "WYŁĄCZENIE PODGLĄDÓW: WŁ.",
+    previews_disabled_off: "WYŁĄCZENIE PODGLĄDÓW: WYŁ.",
+    disable_anim_title: "WYŁĄCZ ANIMACJE EKRANU",
+    disable_anim_desc: "Usuwa wszystkie animacje, cząsteczki, fale uderzeniowe, siatki i przejścia na ekranie, pozostawiając wszystkie elementy widoczne.",
+    anim_enabled: "ANIMACJE WŁĄCZONE",
+    anim_disabled: "ANIMACJE WYŁĄCZONE"
+  }
+};
+
+let currentLang = 'it';
+let animationsDisabled = false;
+let disablePreviews = localStorage.getItem('remawed10_disable_previews') === '0' ? false : true;
+
+function detectBrowserLanguage() {
+  const browserLangs = navigator.languages && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || navigator.userLanguage || 'it'];
+
+  for (let l of browserLangs) {
+    const code = l.toLowerCase().split('-')[0];
+    if (translations[code]) return code;
+  }
+  return 'it';
+}
+
+function applyTranslations(langCode) {
+  currentLang = translations[langCode] ? langCode : 'en';
+  const dict = translations[currentLang];
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput && dict.search_ph) searchInput.placeholder = dict.search_ph;
+
+  updateSettingsButtons();
+  updateCounts();
+}
+
+function changeLanguageManual(val) {
+  playTone(620, 920, 0.08, 'sine', 0.05);
+  if (val === 'auto') {
+    localStorage.removeItem('remawed10_lang');
+    applyTranslations(detectBrowserLanguage());
+  } else {
+    localStorage.setItem('remawed10_lang', val);
+    applyTranslations(val);
+  }
+}
+
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
-function playSound(type) {
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume();
-  }
+function playTone(freqStart, freqEnd, duration, type = 'sine', vol = 0.04) {
   try {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freqStart, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(freqEnd, audioCtx.currentTime + duration);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + duration);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
-
-    if (type === 'hover') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(450, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(850, audioCtx.currentTime + 0.05);
-      gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
-      gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.05);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.05);
-    } else if (type === 'click') {
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(900, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.09);
-      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-      gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.09);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.09);
-    }
-  } catch(e) {}
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
 }
 
-let countActiveEnabled = true;
+function switchTab(tabName) {
+  playTone(520, 960, 0.09, 'triangle', 0.05);
 
-// Inizializzazione interazioni sugli slot reali
-function initSlotsBehavior() {
-  const slots = document.querySelectorAll('.slot');
-  let activeCount = 0;
-
-  slots.forEach(article => {
-    const titleInput = article.querySelector('.slot-title');
-    const urlInput = article.querySelector('.slot-url');
-    const hasData = Boolean(titleInput.value.trim() || urlInput.value.trim());
-
-    if (hasData) {
-      activeCount++;
-      article.classList.remove('is-empty');
-      article.classList.add('is-active');
-    }
-
-    const goBtn = article.querySelector('.go');
-    goBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      playSound('click');
-      const targetUrl = urlInput.value.trim();
-      if (targetUrl) {
-        window.open(targetUrl, '_blank');
-      }
-    });
-
-    article.addEventListener('mouseenter', () => playSound('hover'));
+  document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabName);
   });
 
-  updateActiveCounterDisplay(activeCount);
+  document.querySelectorAll('.tab-panel').forEach(panel => {
+    panel.classList.remove('active');
+  });
+
+  const target = document.getElementById('tab-' + tabName);
+  if (target) target.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: animationsDisabled ? 'auto' : 'smooth' });
 }
 
-function updateActiveCounterDisplay(count) {
-  const display = document.getElementById('activeCountDisplay');
-  if (countActiveEnabled) {
-    display.textContent = `ATTIVI: ${count} / 50`;
+function handleSectionClick(tabName, directUrl) {
+  if (disablePreviews) {
+    openDirectLink(directUrl);
   } else {
-    display.textContent = `CONTEGGIO DISATTIVATO`;
+    switchTab(tabName);
   }
 }
 
-// Active Counter Toggle
-const activeCounterBtn = document.getElementById('activeCounterBtn');
-activeCounterBtn.addEventListener('click', () => {
-  playSound('click');
-  countActiveEnabled = !countActiveEnabled;
-  activeCounterBtn.classList.toggle('disabled', !countActiveEnabled);
-  
-  const activeSlots = document.querySelectorAll('.slot.is-active').length;
-  updateActiveCounterDisplay(activeSlots);
+const cards = Array.from(document.querySelectorAll('.link-card'));
+
+function selectSingleCard(cardEl) {
+  cards.forEach(c => c.classList.remove('selected'));
+  if (cardEl) cardEl.classList.add('selected');
+}
+
+window.addEventListener('keydown', (e) => {
+  const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+  if (activeTag === 'input' || activeTag === 'select' || activeTag === 'textarea') return;
+
+  const num = parseInt(e.key, 10);
+  if (!isNaN(num) && num >= 1) {
+    const targetCard = cards.find(c => parseInt(c.dataset.slot, 10) === num);
+    if (targetCard) {
+      switchTab('links');
+      selectSingleCard(targetCard);
+    }
+  }
 });
 
-// Search filter
-const searchInput = document.getElementById('search');
-searchInput.addEventListener('input', (e) => {
-  const query = e.target.value.toLowerCase().trim();
-  const slots = document.querySelectorAll('.slot');
+function openDirectLink(url) {
+  playTone(750, 1200, 0.1, 'sine', 0.06);
+  if (url) {
+    window.open(url, '_blank');
+  }
+}
 
-  slots.forEach(slot => {
-    const title = slot.querySelector('.slot-title').value.toLowerCase();
-    const url = slot.querySelector('.slot-url').value.toLowerCase();
-    const num = slot.querySelector('.slot-number').textContent;
+function updateSettingsButtons() {
+  const dict = translations[currentLang] || translations.it;
 
-    if (title.includes(query) || url.includes(query) || num.includes(query)) {
-      slot.style.display = 'flex';
-    } else {
-      slot.style.display = 'none';
-    }
+  const prevBtn = document.getElementById('togglePreviewsBtn');
+  const prevText = document.getElementById('previewBtnText');
+  const prevIcon = document.getElementById('previewBtnIcon');
+
+  if (disablePreviews) {
+    document.body.classList.add('previews-disabled');
+    prevBtn.classList.add('is-active');
+    prevIcon.textContent = '🔗';
+    prevText.textContent = dict.previews_disabled_on;
+  } else {
+    document.body.classList.remove('previews-disabled');
+    prevBtn.classList.remove('is-active');
+    prevIcon.textContent = '👁️';
+    prevText.textContent = dict.previews_disabled_off;
+  }
+
+  const animBtn = document.getElementById('toggleAnimationsBtn');
+  const animText = document.getElementById('animBtnText');
+  const animIcon = document.getElementById('animBtnIcon');
+
+  if (animationsDisabled) {
+    document.body.classList.add('no-animations');
+    animBtn.classList.add('is-active');
+    animIcon.textContent = '🛑';
+    animText.textContent = dict.anim_disabled;
+  } else {
+    document.body.classList.remove('no-animations');
+    animBtn.classList.remove('is-active');
+    animIcon.textContent = '✨';
+    animText.textContent = dict.anim_enabled;
+  }
+}
+
+function toggleDisablePreviews() {
+  playTone(560, 780, 0.07);
+  disablePreviews = !disablePreviews;
+  localStorage.setItem('remawed10_disable_previews', disablePreviews ? '1' : '0');
+  updateSettingsButtons();
+}
+
+function toggleScreenAnimations() {
+  playTone(460, 320, 0.07);
+  animationsDisabled = !animationsDisabled;
+  localStorage.setItem('remawed10_no_anim', animationsDisabled ? '1' : '0');
+  updateSettingsButtons();
+}
+
+if (localStorage.getItem('remawed10_no_anim') === '1') {
+  animationsDisabled = true;
+}
+
+let counterActive = true;
+const counterToggle = document.getElementById('counterToggle');
+const counterText = document.getElementById('counterText');
+const homeActiveCount = document.getElementById('homeActiveCount');
+
+function updateCounts() {
+  const total = cards.length;
+  const dict = translations[currentLang] || translations.it;
+  homeActiveCount.textContent = `${dict.active_slots}: ${total}`;
+  counterText.textContent = counterActive ? `${dict.active_slots}: ${total}` : dict.counter_off;
+}
+
+counterToggle.addEventListener('click', () => {
+  playTone(400, 300, 0.06);
+  counterActive = !counterActive;
+  counterToggle.classList.toggle('off', !counterActive);
+  updateCounts();
+});
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  const q = e.target.value.toLowerCase().trim();
+  cards.forEach(card => {
+    const title = card.dataset.title.toLowerCase();
+    const url = card.dataset.url.toLowerCase();
+    const slot = card.dataset.slot;
+    card.style.display = (title.includes(q) || url.includes(q) || slot.includes(q)) ? 'flex' : 'none';
   });
 });
 
-// --- DYNAMIC MULTICOLOR CANVAS BACKGROUND ---
-const canvas = document.getElementById('bg-canvas');
-const ctx = canvas.getContext('2d');
-
-let width, height;
-let particles = [];
-let mouse = { x: null, y: null, radius: 170 };
-
-const neonColors = ['#00f0ff', '#ff007f', '#9d00ff', '#00ff66', '#ffea00'];
-
-function resizeCanvas() {
-  width = canvas.width = window.innerWidth;
-  height = canvas.height = window.innerHeight;
+const savedLang = localStorage.getItem('remawed10_lang');
+if (savedLang && translations[savedLang]) {
+  document.getElementById('langSelector').value = savedLang;
+  applyTranslations(savedLang);
+} else {
+  document.getElementById('langSelector').value = 'auto';
+  applyTranslations(detectBrowserLanguage());
 }
 
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
+cards.forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    if (animationsDisabled) return;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty('--mouse-x', `${x}px`);
+    card.style.setProperty('--mouse-y', `${y}px`);
+
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -7;
+    const rotateY = ((x - centerX) / centerX) * 7;
+    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
+  });
+
+  card.addEventListener('mouseenter', () => {
+    if (!animationsDisabled) playTone(480, 720, 0.04, 'sine', 0.02);
+  });
+});
+
+const canvas = document.getElementById('fx-canvas');
+const ctx = canvas.getContext('2d');
+let w, h;
+let particles = [];
+let shockwaves = [];
+let trail = [];
+let mouse = { x: null, y: null };
+const palette = ['#00e5ff', '#ff1e7a', '#a855f7', '#ff6b00', '#ffd000'];
+
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
 
 window.addEventListener('mousemove', (e) => {
   mouse.x = e.clientX;
   mouse.y = e.clientY;
+  if (!animationsDisabled) {
+    trail.push({
+      x: e.clientX,
+      y: e.clientY,
+      radius: 5.5,
+      alpha: 0.75,
+      color: palette[Math.floor(Math.random() * palette.length)]
+    });
+  }
 });
 
-window.addEventListener('mouseleave', () => {
-  mouse.x = null;
-  mouse.y = null;
+window.addEventListener('click', (e) => {
+  if (!animationsDisabled) {
+    shockwaves.push({
+      x: e.clientX,
+      y: e.clientY,
+      radius: 5,
+      maxRadius: 220,
+      alpha: 0.9,
+      color: palette[Math.floor(Math.random() * palette.length)]
+    });
+  }
 });
 
-class Particle {
-  constructor() {
-    this.x = Math.random() * width;
-    this.y = Math.random() * height;
-    this.size = Math.random() * 2.5 + 1;
-    this.vx = (Math.random() - 0.5) * 0.8;
-    this.vy = (Math.random() - 0.5) * 0.8;
-    this.color = neonColors[Math.floor(Math.random() * neonColors.length)];
-    this.alpha = Math.random() * 0.6 + 0.3;
-  }
+for (let i = 0; i < 95; i++) {
+  particles.push({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: Math.random() * 2.2 + 0.8,
+    vx: (Math.random() - 0.5) * 0.75,
+    vy: (Math.random() - 0.5) * 0.75,
+    color: palette[Math.floor(Math.random() * palette.length)],
+    alpha: Math.random() * 0.65 + 0.25
+  });
+}
 
-  draw() {
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fillStyle = this.color;
-    ctx.globalAlpha = this.alpha;
-    ctx.shadowColor = this.color;
-    ctx.shadowBlur = 12;
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.globalAlpha = 1.0;
-  }
+function animateFX() {
+  ctx.clearRect(0, 0, w, h);
 
-  update() {
-    this.x += this.vx;
-    this.y += this.vy;
+  if (!animationsDisabled) {
+    for (let i = 0; i < particles.length; i++) {
+      let p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
 
-    if (this.x < 0 || this.x > width) this.vx *= -1;
-    if (this.y < 0 || this.y > height) this.vy *= -1;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
 
-    if (mouse.x && mouse.y) {
-      let dx = mouse.x - this.x;
-      let dy = mouse.y - this.y;
-      let distance = Math.sqrt(dx * dx + dy * dy);
-      if (distance < mouse.radius) {
-        const force = (mouse.radius - distance) / mouse.radius;
-        const directionX = dx / distance;
-        const directionY = dy / distance;
-        this.x -= directionX * force * 4;
-        this.y -= directionY * force * 4;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 12;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      if (mouse.x !== null && mouse.y !== null) {
+        const dxm = p.x - mouse.x;
+        const dym = p.y - mouse.y;
+        const distM = Math.sqrt(dxm * dxm + dym * dym);
+        if (distM < 160) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = p.color;
+          ctx.globalAlpha = (1 - distM / 160) * 0.5;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+      }
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dx = p.x - p2.x;
+        const dy = p.y - p2.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 115) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = p.color;
+          ctx.globalAlpha = (1 - dist / 115) * 0.18;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
       }
     }
-  }
-}
 
-function initParticles() {
-  particles = [];
-  const particleCount = Math.min(Math.floor((width * height) / 9000), 110);
-  for (let i = 0; i < particleCount; i++) {
-    particles.push(new Particle());
-  }
-}
-
-function animateParticles() {
-  ctx.clearRect(0, 0, width, height);
-
-  for (let i = 0; i < particles.length; i++) {
-    particles[i].update();
-    particles[i].draw();
-
-    for (let j = i + 1; j < particles.length; j++) {
-      const dx = particles[i].x - particles[j].x;
-      const dy = particles[i].y - particles[j].y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-
-      if (dist < 140) {
-        ctx.beginPath();
-        ctx.moveTo(particles[i].x, particles[i].y);
-        ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.strokeStyle = particles[i].color;
-        ctx.globalAlpha = 0.25 * (1 - dist / 140);
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.globalAlpha = 1.0;
+    for (let i = trail.length - 1; i >= 0; i--) {
+      let t = trail[i];
+      t.radius *= 0.92;
+      t.alpha -= 0.04;
+      if (t.alpha <= 0 || t.radius < 0.4) {
+        trail.splice(i, 1);
+        continue;
       }
+      ctx.beginPath();
+      ctx.arc(t.x, t.y, t.radius, 0, Math.PI * 2);
+      ctx.fillStyle = t.color;
+      ctx.globalAlpha = t.alpha;
+      ctx.fill();
+    }
+
+    for (let i = shockwaves.length - 1; i >= 0; i--) {
+      let sw = shockwaves[i];
+      sw.radius += 7.5;
+      sw.alpha -= 0.025;
+
+      if (sw.alpha <= 0) {
+        shockwaves.splice(i, 1);
+        continue;
+      }
+
+      ctx.beginPath();
+      ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = sw.color;
+      ctx.globalAlpha = sw.alpha;
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
     }
   }
 
-  requestAnimationFrame(animateParticles);
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animateFX);
 }
 
-window.onload = function() {
-  initSlotsBehavior();
-  initParticles();
-  animateParticles();
-};
+animateFX();
 </script>
 
 </body>
