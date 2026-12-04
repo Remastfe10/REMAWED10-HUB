@@ -132,6 +132,7 @@ body.previews-disabled .section-frame-wrap {
   width: min(1380px, 96%);
   margin: 14px auto 0;
   animation: slideDownBounce 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @keyframes slideDownBounce {
@@ -153,6 +154,7 @@ body.previews-disabled .section-frame-wrap {
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), 0 0 25px rgba(0, 229, 255, 0.1);
   position: relative;
   overflow: hidden;
+  transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .navbar::before {
@@ -295,6 +297,64 @@ body.previews-disabled .section-frame-wrap {
   font-weight: 800;
   cursor: pointer;
   outline: none;
+}
+
+/* --- FRECCIA IN ALTO QUANDO SI SCROLLA --- */
+.scroll-arrow-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 229, 255, 0.55);
+  background: rgba(10, 14, 22, 0.95);
+  color: var(--accent-cyan);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 229, 255, 0.35);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+}
+
+.scroll-arrow-btn:hover {
+  transform: translateY(-3px) scale(1.06);
+  background: var(--accent-cyan);
+  color: #031318;
+}
+
+body.scrolled-compact .navbar-wrapper {
+  width: auto;
+  margin: 12px 16px 0 auto;
+  display: flex;
+  justify-content: flex-end;
+}
+
+body.scrolled-compact .navbar {
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: visible;
+}
+
+body.scrolled-compact .navbar::before,
+body.scrolled-compact .brand,
+body.scrolled-compact .nav-tabs,
+body.scrolled-compact .lang-select {
+  display: none;
+}
+
+body.scrolled-compact .scroll-arrow-btn {
+  display: inline-flex;
+  animation: arrowPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes arrowPop {
+  0% { opacity: 0; transform: scale(0.55) translateY(-10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 /* --- CONTAINER PRINCIPALE --- */
@@ -1025,6 +1085,8 @@ footer {
       <option value="pl">🇵🇱 PL</option>
     </select>
   </nav>
+
+  <button id="scrollTopArrow" class="scroll-arrow-btn" aria-label="Torna in alto" title="Torna in alto" onclick="scrollToTopNow()">↑</button>
 </div>
 
 <main class="main-container">
@@ -1683,6 +1745,21 @@ let currentLang = 'it';
 let animationsDisabled = false;
 let disablePreviews = localStorage.getItem('remawed10_disable_previews') === '0' ? false : true;
 
+function syncCompactScrollHeader() {
+  if (window.scrollY > 80) {
+    document.body.classList.add('scrolled-compact');
+  } else {
+    document.body.classList.remove('scrolled-compact');
+  }
+}
+
+window.addEventListener('scroll', syncCompactScrollHeader, { passive: true });
+
+function scrollToTopNow() {
+  playTone(640, 980, 0.08, 'sine', 0.05);
+  window.scrollTo({ top: 0, behavior: animationsDisabled ? 'auto' : 'smooth' });
+}
+
 function detectBrowserLanguage() {
   const browserLangs = navigator.languages && navigator.languages.length
     ? navigator.languages
@@ -1887,6 +1964,8 @@ if (savedLang && translations[savedLang]) {
   document.getElementById('langSelector').value = 'auto';
   applyTranslations(detectBrowserLanguage());
 }
+
+syncCompactScrollHeader();
 
 cards.forEach(card => {
   card.addEventListener('mousemove', (e) => {
