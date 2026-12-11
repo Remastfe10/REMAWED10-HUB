@@ -2,1288 +2,205 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Remawed10</title>
-
-<!-- Favicon -->
+<meta name="claude:search" content="Pagina hub ufficiale di Remawed10 con link, progressi ed exploits Roblox e social. Tema scuro con neon ciano, rosa, viola, arancio e oro, particelle che seguono il mouse, avatar con anelli in orbita, schede inclinabili in 3D, ricerca e 13 lingue.">
 <link rel="icon" href="1.jpg" type="image/jpeg">
-<link rel="shortcut icon" href="1.jpg" type="image/jpeg">
-<link rel="apple-touch-icon" href="1.jpg">
-
-<!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --bg-deep: #05070b;
-  --bg-surface: rgba(12, 16, 26, 0.86);
-  --bg-card: rgba(16, 22, 36, 0.92);
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --accent-green: #00ff7f;
-  --accent-cyan: #00e5ff;
-  --accent-pink: #ff1e7a;
-  --accent-purple: #a855f7;
-  --accent-orange: #ff6b00;
-  --accent-gold: #ffd000;
-  --text-main: #f4f7fb;
-  --text-muted: #8a99ad;
-  --radius-lg: 22px;
-  --radius-md: 16px;
-  --radius-sm: 11px;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  background-color: var(--bg-deep);
-  color: var(--text-main);
-  min-height: 100vh;
-  overflow-x: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-/* --- BLOCCO ANIMAZIONI SCHERMO SENZA ROMPERE IL LAYOUT --- */
-body.no-animations *,
-body.no-animations *::before,
-body.no-animations *::after {
-  animation: none !important;
-  animation-play-state: paused !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
-}
-
-body.no-animations .link-card,
-body.no-animations .quick-card,
-body.no-animations .tab-panel.active {
-  opacity: 1 !important;
-  transform: none !important;
-  filter: none !important;
-}
-
-body.no-animations #fx-canvas,
-body.no-animations .cyber-grid,
-body.no-animations .ambient-aurora,
-body.no-animations .orbit-satellite,
-body.no-animations .pulse-ring-wave {
-  display: none !important;
-}
-
-/* --- ANTEPRIME DISABILITATE DI DEFAULT (ATTIVABILI IN IMPOSTAZIONI) --- */
-body.previews-disabled .section-frame-wrap {
-  display: none !important;
-}
-
-/* Sfondo Canvas Interattivo */
-#fx-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-}
-
-/* Griglia Animata */
-.cyber-grid {
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(0, 229, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 229, 255, 0.055) 1px, transparent 1px);
-  background-size: 44px 44px;
-  animation: gridDrift 15s linear infinite;
-}
-
-@keyframes gridDrift {
-  0% { background-position: 0 0; }
-  100% { background-position: 44px 44px; }
-}
-
-.ambient-aurora {
-  position: fixed;
-  inset: -20%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 20% 25%, rgba(0, 229, 255, 0.12) 0%, transparent 42%),
-    radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.12) 0%, transparent 42%),
-    radial-gradient(circle at 50% 85%, rgba(255, 30, 122, 0.12) 0%, transparent 45%);
-  animation: auroraPulse 6s ease-in-out infinite alternate;
-}
-
-@keyframes auroraPulse {
-  0% { transform: scale(1) rotate(0deg); }
-  100% { transform: scale(1.14) rotate(3deg); }
-}
-
-/* --- NAVBAR --- */
-.navbar-wrapper {
-  position: sticky;
-  top: 14px;
-  z-index: 100;
-  width: min(1380px, 96%);
-  margin: 14px auto 0;
-  animation: slideDownBounce 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-@keyframes slideDownBounce {
-  0% { opacity: 0; transform: translateY(-40px) scale(0.95); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 16px;
-  background: rgba(10, 14, 22, 0.92);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), 0 0 25px rgba(0, 229, 255, 0.1);
-  position: relative;
-  overflow: hidden;
-  transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.navbar::before {
-  content: "";
-  position: absolute;
-  top: 0; left: -100%;
-  width: 60%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
-  animation: navSweep 4.2s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes navSweep {
-  0%, 55% { left: -100%; }
-  100% { left: 160%; }
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.brand img {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--accent-cyan);
-  box-shadow: 0 0 16px rgba(0, 229, 255, 0.45);
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.brand:hover img {
-  transform: rotate(360deg) scale(1.16);
-}
-
-.brand-text {
-  font-family: 'Orbitron', sans-serif;
-  font-weight: 900;
-  font-size: 16px;
-  letter-spacing: 1.5px;
-  background: linear-gradient(90deg, #ffffff, var(--accent-cyan), var(--accent-pink), var(--accent-gold), #ffffff);
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: textFlow 3s linear infinite;
-}
-
-@keyframes textFlow {
-  to { background-position: 250% center; }
-}
-
-.nav-tabs {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  background: rgba(5, 7, 11, 0.85);
-  padding: 5px;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.tab-btn {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-family: 'Orbitron', sans-serif;
-  font-size: 10.6px;
-  font-weight: 800;
-  letter-spacing: 0.7px;
-  padding: 9px 13px;
-  border-radius: 999px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  position: relative;
-  white-space: nowrap;
-}
-
-.tab-btn:hover {
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-.tab-btn.active {
-  transform: scale(1.05);
-}
-
-.tab-btn.active[data-tab="home"] {
-  background: var(--accent-green);
-  color: #031209;
-  box-shadow: 0 0 24px rgba(0, 255, 127, 0.65);
-}
-
-.tab-btn.active[data-tab="links"] {
-  background: var(--accent-pink);
-  color: #ffffff;
-  box-shadow: 0 0 24px rgba(255, 30, 122, 0.65);
-}
-
-.tab-btn.active[data-tab="roblox"] {
-  background: var(--accent-cyan);
-  color: #031318;
-  box-shadow: 0 0 24px rgba(0, 229, 255, 0.65);
-}
-
-.tab-btn.active[data-tab="exploits"] {
-  background: var(--accent-orange);
-  color: #160800;
-  box-shadow: 0 0 24px rgba(255, 107, 0, 0.65);
-}
-
-.tab-btn.active[data-tab="social"] {
-  background: var(--accent-purple);
-  color: #ffffff;
-  box-shadow: 0 0 24px rgba(168, 85, 247, 0.65);
-}
-
-.tab-btn.active[data-tab="settings"] {
-  background: var(--accent-gold);
-  color: #141000;
-  box-shadow: 0 0 24px rgba(255, 208, 0, 0.65);
-}
-
-.lang-select {
-  background: rgba(5, 7, 11, 0.92);
-  color: var(--accent-cyan);
-  border: 1px solid rgba(0, 229, 255, 0.35);
-  border-radius: 999px;
-  padding: 7px 12px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 800;
-  cursor: pointer;
-  outline: none;
-}
-
-/* --- FRECCIA IN ALTO QUANDO SI SCROLLA --- */
-.scroll-arrow-btn {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid rgba(0, 229, 255, 0.55);
-  background: rgba(10, 14, 22, 0.95);
-  color: var(--accent-cyan);
-  font-family: 'Orbitron', sans-serif;
-  font-size: 20px;
-  font-weight: 900;
-  cursor: pointer;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 229, 255, 0.35);
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
-}
-
-.scroll-arrow-btn:hover {
-  transform: translateY(-3px) scale(1.06);
-  background: var(--accent-cyan);
-  color: #031318;
-}
-
-body.scrolled-compact .navbar-wrapper {
-  width: auto;
-  margin: 12px 16px 0 auto;
-  display: flex;
-  justify-content: flex-end;
-}
-
-body.scrolled-compact .navbar {
-  padding: 0;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  backdrop-filter: none;
-  overflow: visible;
-}
-
-body.scrolled-compact .navbar::before,
-body.scrolled-compact .brand,
-body.scrolled-compact .nav-tabs,
-body.scrolled-compact .lang-select {
-  display: none;
-}
-
-body.scrolled-compact .scroll-arrow-btn {
-  display: inline-flex;
-  animation: arrowPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-@keyframes arrowPop {
-  0% { opacity: 0; transform: scale(0.55) translateY(-10px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-/* --- CONTAINER PRINCIPALE --- */
-.main-container {
-  width: min(1320px, 95%);
-  margin: 26px auto 46px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.tab-panel {
-  display: none;
-}
-
-.tab-panel.active {
-  display: block;
-  animation: warpReveal 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes warpReveal {
-  0% {
-    opacity: 0;
-    transform: translateY(26px) scale(0.94);
-    filter: blur(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
-/* ================= SCHEDA 1: HOME ================= */
-.hero-box {
-  background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-lg);
-  padding: 44px 36px;
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 30px;
-  align-items: center;
-  backdrop-filter: blur(20px);
-  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-box::before {
-  content: "";
-  position: absolute;
-  top: 0; left: -50%;
-  width: 200%; height: 3px;
-  background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-pink), var(--accent-purple), var(--accent-gold), transparent);
-  animation: borderSlide 3s linear infinite;
-}
-
-@keyframes borderSlide {
-  0% { transform: translateX(-25%); }
-  100% { transform: translateX(25%); }
-}
-
-.status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--accent-cyan);
-  background: rgba(0, 229, 255, 0.1);
-  border: 1px solid rgba(0, 229, 255, 0.35);
-  padding: 6px 15px;
-  border-radius: 999px;
-  margin-bottom: 18px;
-}
-
-.pulse-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent-green);
-  box-shadow: 0 0 12px var(--accent-green);
-  animation: radarPulse 1.2s infinite;
-}
-
-@keyframes radarPulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 127, 0.8); }
-  70% { transform: scale(1.25); box-shadow: 0 0 0 13px rgba(0, 255, 127, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 127, 0); }
-}
-
-.hero-title {
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(30px, 4.2vw, 48px);
-  font-weight: 900;
-  line-height: 1.14;
-  margin-bottom: 16px;
-}
-
-.hero-title span {
-  display: inline-block;
-  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-pink), var(--accent-purple), var(--accent-gold));
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: textFlow 2.8s linear infinite, titleFloat 2.4s ease-in-out infinite alternate;
-  filter: drop-shadow(0 0 22px rgba(0, 229, 255, 0.35));
-}
-
-@keyframes titleFloat {
-  0% { transform: translateY(0px) scale(1); }
-  100% { transform: translateY(-4px) scale(1.04); }
-}
-
-.hero-desc {
-  color: var(--text-muted);
-  font-size: 15.5px;
-  line-height: 1.7;
-  margin-bottom: 28px;
-  max-width: 640px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.btn-action {
-  border: none;
-  font-family: 'Orbitron', sans-serif;
-  font-weight: 900;
-  font-size: 12px;
-  letter-spacing: 0.8px;
-  padding: 14px 22px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-}
-
-.btn-action::after {
-  content: "";
-  position: absolute;
-  top: 0; left: -120%;
-  width: 100%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
-  transition: left 0.45s ease;
-}
-
-.btn-action:hover::after {
-  left: 120%;
-}
-
-.btn-action:hover {
-  transform: translateY(-5px) scale(1.05);
-}
-
-.btn-emerald {
-  background: var(--accent-green);
-  color: #03130a;
-  box-shadow: 0 10px 28px rgba(0, 255, 127, 0.42);
-}
-
-.btn-cyan {
-  background: rgba(0, 229, 255, 0.14);
-  border: 1px solid rgba(0, 229, 255, 0.5);
-  color: var(--accent-cyan);
-  box-shadow: 0 8px 24px rgba(0, 229, 255, 0.2);
-}
-
-.btn-orange {
-  background: linear-gradient(135deg, rgba(255, 107, 0, 0.25), rgba(255, 30, 122, 0.25));
-  border: 1px solid rgba(255, 107, 0, 0.65);
-  color: #ffbe8f;
-  box-shadow: 0 8px 26px rgba(255, 107, 0, 0.28);
-}
-
-.btn-purple {
-  background: rgba(168, 85, 247, 0.16);
-  border: 1px solid rgba(168, 85, 247, 0.5);
-  color: #e9d5ff;
-  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.2);
-}
-
-.hero-avatar-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: #070a11;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  text-align: center;
-  position: relative;
-}
-
-.avatar-ring-wrap {
-  position: relative;
-  width: 176px;
-  height: 176px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 16px;
-  animation: levitate 3.2s ease-in-out infinite alternate;
-}
-
-@keyframes levitate {
-  0% { transform: translateY(0px) rotate(-2deg); }
-  100% { transform: translateY(-14px) rotate(2deg); }
-}
-
-.pulse-ring-wave {
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid var(--accent-cyan);
-  animation: waveExpand 2.2s ease-out infinite;
-  pointer-events: none;
-}
-
-@keyframes waveExpand {
-  0% { transform: scale(0.95); opacity: 0.7; }
-  100% { transform: scale(1.28); opacity: 0; }
-}
-
-.avatar-ring-spin {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 3px dashed var(--accent-cyan);
-  border-bottom-color: var(--accent-pink);
-  animation: spinRing 6s linear infinite;
-}
-
-.avatar-ring-outer {
-  position: absolute;
-  inset: -9px;
-  border-radius: 50%;
-  border: 2px dotted var(--accent-gold);
-  animation: spinReverse 10s linear infinite;
-  opacity: 0.85;
-}
-
-.orbit-satellite {
-  position: absolute;
-  inset: -13px;
-  border-radius: 50%;
-  animation: spinRing 3.6s linear infinite;
-  pointer-events: none;
-}
-
-.orbit-satellite::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--accent-pink);
-  box-shadow: 0 0 18px var(--accent-pink), 0 0 30px var(--accent-cyan);
-  transform: translateX(-50%);
-}
-
-@keyframes spinRing {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes spinReverse {
-  to { transform: rotate(-360deg); }
-}
-
-.hero-avatar {
-  width: 146px;
-  height: 146px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: #070a11;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-  z-index: 1;
-}
-
-.avatar-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 14px;
-  color: var(--accent-cyan);
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.home-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 22px;
-}
-
-.quick-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 22px;
-  backdrop-filter: blur(14px);
-  cursor: pointer;
-  opacity: 1;
-  transition: all 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
-  position: relative;
-  overflow: hidden;
-  animation: cardPopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
-}
-
-.quick-card:nth-child(1) { animation-delay: 0.05s; }
-.quick-card:nth-child(2) { animation-delay: 0.12s; }
-.quick-card:nth-child(3) { animation-delay: 0.19s; }
-.quick-card:nth-child(4) { animation-delay: 0.26s; }
-
-.quick-card:hover {
-  transform: translateY(-8px) scale(1.03);
-  border-color: var(--accent-cyan);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 229, 255, 0.24);
-}
-
-.quick-card.exploits-card:hover {
-  border-color: var(--accent-orange);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 107, 0, 0.35);
-}
-
-.quick-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-  text-transform: uppercase;
-}
-
-.quick-val {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 19px;
-  font-weight: 900;
-  color: #ffffff;
-}
-
-/* ================= SCHEDA 2: LINKS (SENZA ANTEPRIME) ================= */
-.links-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  padding: 14px 18px;
-  border-radius: var(--radius-md);
-  margin-bottom: 24px;
-  backdrop-filter: blur(16px);
-}
-
-.search-input {
-  flex: 1;
-  min-width: 240px;
-  background: rgba(5, 7, 12, 0.9);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 13px 16px;
-  color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 15px;
-  outline: none;
-  transition: all 0.25s ease;
-}
-
-.search-input:focus {
-  border-color: var(--accent-pink);
-  box-shadow: 0 0 22px rgba(255, 30, 122, 0.35);
-}
-
-.counter-pill {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--accent-green);
-  background: rgba(0, 255, 127, 0.1);
-  border: 1px solid rgba(0, 255, 127, 0.4);
-  padding: 12px 18px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  user-select: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.25s ease;
-}
-
-.counter-pill:hover {
-  background: rgba(0, 255, 127, 0.18);
-  transform: scale(1.04);
-}
-
-.counter-pill.off {
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.04);
-  border-color: var(--border-subtle);
-}
-
-.links-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 20px;
-  perspective: 1000px;
-}
-
-.link-card {
-  background: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-md);
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-  backdrop-filter: blur(16px);
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-  opacity: 1;
-  transform-style: preserve-3d;
-  transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
-  animation: cardPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
-}
-
-.link-card.selected {
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.5), 0 18px 40px rgba(0, 0, 0, 0.8);
-}
-
-.link-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 30, 122, 0.22), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-.link-card:hover::before {
-  opacity: 1;
-}
-
-.link-card:hover {
-  border-color: var(--accent-pink);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75), 0 0 30px rgba(255, 30, 122, 0.3);
-}
-
-@keyframes cardPopIn {
-  0% { opacity: 0; transform: translateY(25px) scale(0.92); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.slot-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11.5px;
-  font-weight: 800;
-  color: var(--accent-pink);
-  background: rgba(255, 30, 122, 0.14);
-  border: 1px solid rgba(255, 30, 122, 0.38);
-  padding: 4px 10px;
-  border-radius: 6px;
-  display: inline-block;
-}
-
-.link-title {
-  font-size: 17.5px;
-  font-weight: 800;
-  color: #ffffff;
-  margin-top: 12px;
-  line-height: 1.35;
-  text-transform: uppercase;
-}
-
-.link-url {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11.5px;
-  color: var(--text-muted);
-  word-break: break-all;
-  margin-top: 7px;
-}
-
-.btn-open-link {
-  border: none;
-  background: linear-gradient(135deg, var(--accent-pink), #9333ea, var(--accent-cyan));
-  background-size: 200% auto;
-  color: #ffffff;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.8px;
-  padding: 13px 18px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 6px 20px rgba(255, 30, 122, 0.35);
-}
-
-.btn-open-link:hover {
-  background-position: right center;
-  transform: scale(1.04);
-  box-shadow: 0 10px 28px rgba(255, 30, 122, 0.65);
-}
-
-/* ================= SCHEDE ROBLOX / EXPLOITS / SOCIAL ================= */
-.section-frame-box {
-  background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-lg);
-  padding: 22px;
-  backdrop-filter: blur(18px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-}
-
-.section-frame-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.section-frame-title {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 17px;
-  font-weight: 900;
-  color: #ffffff;
-}
-
-.section-frame-sub {
-  color: var(--text-muted);
-  font-size: 14px;
-  margin-top: 6px;
-}
-
-.section-frame-wrap {
-  margin-top: 16px;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #070a12;
-  height: 70vh;
-  min-height: 460px;
-}
-
-.section-frame-wrap iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-  display: block;
-}
-
-/* ================= SCHEDA IMPOSTAZIONI ================= */
-.settings-box {
-  background: var(--bg-surface);
-  border: 1px solid rgba(255, 208, 0, 0.28);
-  border-radius: var(--radius-lg);
-  padding: 32px;
-  backdrop-filter: blur(18px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.settings-header {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 24px;
-  font-weight: 900;
-  color: var(--accent-gold);
-  margin-bottom: 6px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.setting-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  background: rgba(8, 11, 18, 0.82);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 20px 24px;
-  flex-wrap: wrap;
-}
-
-.setting-info h3 {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 16px;
-  font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 6px;
-}
-
-.setting-info p {
-  font-size: 14px;
-  color: var(--text-muted);
-  max-width: 580px;
-  line-height: 1.5;
-}
-
-.switch-btn {
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.8px;
-  padding: 13px 20px;
-  border-radius: 999px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.switch-btn.is-active {
-  background: var(--accent-gold);
-  color: #141000;
-  border-color: var(--accent-gold);
-  box-shadow: 0 0 24px rgba(255, 208, 0, 0.55);
-}
-
-footer {
-  text-align: center;
-  padding: 22px;
-  border-top: 1px solid var(--border-subtle);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-@media (max-width: 980px) {
-  .home-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 860px) {
-  .navbar {
-    flex-direction: column;
-    border-radius: var(--radius-lg);
-  }
-  .nav-tabs {
-    width: 100%;
-    justify-content: center;
-  }
-  .tab-btn {
-    justify-content: center;
-    padding: 8px 10px;
-    font-size: 10px;
-  }
-  .hero-box {
-    grid-template-columns: 1fr;
-    padding: 28px 20px;
-  }
-  .home-grid {
-    grid-template-columns: 1fr;
-  }
-}
+:root{--bg:#05070b;--card:rgba(16,22,36,.92);--line:rgba(255,255,255,.1);--text:#f4f7fb;--mute:#8a99ad;--green:#00ff7f;--cyan:#00e5ff;--pink:#ff1e7a;--purple:#a855f7;--orange:#ff6b00;--gold:#ffd000;
+--head:'Orbitron','Arial Black',system-ui,sans-serif;--body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!important;transition:none!important}
+body.no-anim #fx,body.no-anim .grid,body.no-anim .aurora,body.no-anim .fl,body.no-anim .met,body.no-anim .cur{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+/* sfondo vivo */
+#fx{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.grid{position:fixed;inset:0;z-index:-3;pointer-events:none;background-image:linear-gradient(to right,rgba(0,229,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,229,255,.05) 1px,transparent 1px);background-size:44px 44px;animation:drift 18s linear infinite;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 85%)}
+@keyframes drift{to{background-position:44px 44px}}
+.aurora{position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 25%,rgba(0,229,255,.11),transparent 42%),radial-gradient(circle at 80% 30%,rgba(168,85,247,.11),transparent 42%),radial-gradient(circle at 50% 85%,rgba(255,30,122,.1),transparent 45%);animation:aur 9s ease-in-out infinite alternate}
+@keyframes aur{to{transform:scale(1.12) rotate(3deg)}}
+/* barra */
+.navwrap{position:sticky;top:calc(12px + env(safe-area-inset-top,0px));z-index:100;width:min(1240px,94%);margin:12px auto 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:rgba(10,14,22,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 24px rgba(0,229,255,.08)}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;cursor:pointer;flex:none}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.45);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.brand:hover img{transform:rotate(360deg) scale(1.12)}
+.brand span,.grad{font-family:var(--head);font-weight:900;background:linear-gradient(90deg,#fff,var(--cyan),var(--pink),var(--gold),#fff);background-size:250% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 3.2s linear infinite}
+.brand span{font-size:15px;letter-spacing:1.5px}
+@keyframes flow{to{background-position:250% center}}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(5,7,11,.85);border:1px solid var(--line)}
+.dk{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--mute);font:800 10.5px var(--head);letter-spacing:.6px;padding:9px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:transform .3s cubic-bezier(.34,1.56,.64,1),color .2s,background .2s}
+.dk:hover{color:#fff;transform:translateY(-2px)}
+.dk.on{background:var(--c);color:var(--t,#031318);box-shadow:0 0 22px color-mix(in srgb,var(--c) 60%,transparent);transform:scale(1.04)}
+.lang{background:rgba(5,7,11,.92);color:var(--cyan);border:1px solid rgba(0,229,255,.35);border-radius:999px;padding:7px 10px;font:800 11px var(--mono);cursor:pointer;flex:none}
+.main{width:min(1240px,94%);margin:28px auto 40px}
+.panel{display:none}
+.panel.on{display:block;animation:in .5s cubic-bezier(.16,1,.3,1)}
+@keyframes in{from{opacity:0;transform:translateY(26px) scale(.95);filter:blur(8px)}}
+.nav{position:relative;overflow:hidden}
+.nav::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);animation:sweep 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes rot{to{--a:360deg}}
+.tile,.row{position:relative}
+.tile::before,.row::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),transparent 0 55%,var(--c) 85%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;animation:rot 2.6s linear infinite;pointer-events:none}
+.tile:hover::before,.row:hover::before,.row.sel::before{opacity:1}
+.panel.on .tile,.panel.on .row{animation:pop .6s cubic-bezier(.2,.9,.3,1.3) backwards}
+.tile:nth-child(2),.row:nth-child(2){animation-delay:.1s}.tile:nth-child(3),.row:nth-child(3){animation-delay:.2s}.tile:nth-child(4){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.85) rotate(-3deg)}}
+.t-ico{display:inline-block;animation:bob 3s ease-in-out infinite}
+.tile:nth-child(2) .t-ico{animation-delay:-.7s}.tile:nth-child(3) .t-ico{animation-delay:-1.4s}.tile:nth-child(4) .t-ico{animation-delay:-2.1s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+.tile:hover .t-ico{animation:wig .7s}
+@keyframes wig{25%{transform:rotate(-18deg) scale(1.3)}60%{transform:rotate(14deg) scale(1.3)}}
+@keyframes glitch{0%,91%,100%{transform:none;filter:drop-shadow(0 0 20px rgba(0,229,255,.3))}93%{transform:translate(-3px,1px) skewX(-8deg);filter:drop-shadow(3px 0 var(--pink)) drop-shadow(-3px 0 var(--cyan))}95%{transform:translate(3px,-1px) skewX(6deg);filter:drop-shadow(-3px 0 var(--pink)) drop-shadow(3px 0 var(--cyan))}}
+.fl{position:fixed;bottom:-70px;opacity:.16;z-index:-1;pointer-events:none;animation:rise var(--d) linear infinite var(--dl)}
+@keyframes rise{to{transform:translateY(-125vh) rotate(360deg)}}
+.met{position:fixed;top:-120px;width:2px;height:110px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,var(--c));opacity:0;transform:rotate(35deg);animation:met var(--d) linear infinite var(--dl)}
+@keyframes met{0%{opacity:0;transform:translate(0,0) rotate(35deg)}8%{opacity:1}60%,100%{opacity:0;transform:translate(-80vh,120vh) rotate(35deg)}}
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px;border:2px solid var(--cyan);border-radius:50%;pointer-events:none;z-index:200;mix-blend-mode:screen;box-shadow:0 0 18px rgba(0,229,255,.5);transition:width .2s,height .2s,margin .2s,border-color .2s}
+.cur.big{width:58px;height:58px;margin:-29px;border-color:var(--pink)}
+@media (hover:none){.cur{display:none}}
+@media (prefers-reduced-motion:reduce){.fl,.met,.cur{display:none}}
+/* home */
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:center;padding:clamp(24px,4vw,44px);background:rgba(12,16,26,.86);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(16px);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.hero::before{content:"";position:absolute;top:0;left:-50%;width:200%;height:3px;background:linear-gradient(90deg,transparent,var(--cyan),var(--pink),var(--purple),var(--gold),transparent);animation:slide 3.4s linear infinite}
+@keyframes slide{from{transform:translateX(-25%)}to{transform:translateX(25%)}}
+.badge{display:inline-flex;align-items:center;gap:9px;font:800 12px var(--mono);color:var(--cyan);background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.35);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);animation:ping 1.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(0,255,127,.8)}100%{box-shadow:0 0 0 12px transparent}}
+h1{font:900 clamp(30px,4.6vw,54px)/1.15 var(--head);margin-bottom:16px}
+h1 .grad{display:inline-block;filter:drop-shadow(0 0 20px rgba(0,229,255,.3));animation:flow 3.2s linear infinite,glitch 7s infinite}
+.desc{color:var(--mute);font-size:16px;line-height:1.7;max-width:60ch}
+.av{display:flex;flex-direction:column;align-items:center;gap:16px;padding:26px;background:#070a11;border:1px solid var(--line);border-radius:22px}
+.ringwrap{position:relative;width:164px;height:164px;display:grid;place-items:center}
+
+/* solo logo volante con contorno blu, senza righe a partire né anelli */
+@keyframes flyLogo{
+  0%{transform:translate(0px,0px) rotate(-3deg) scale(1)}
+  25%{transform:translate(4px,-11px) rotate(3.5deg) scale(1.03)}
+  50%{transform:translate(-3px,-15px) rotate(-2deg) scale(1.02)}
+  75%{transform:translate(-5px,-6px) rotate(2.5deg) scale(1.03)}
+  100%{transform:translate(0px,0px) rotate(-3deg) scale(1)}
+}
+.avatar{width:146px;height:146px;border-radius:50%;object-fit:cover;border:3px solid var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.22),0 0 26px rgba(0,229,255,.55);position:relative;animation:flyLogo 4.2s ease-in-out infinite}
+
+.tag{font:800 13px var(--mono);color:var(--cyan)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.tile,.row{--mx:50%;--my:0%;background:radial-gradient(260px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),var(--card);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:18px;color:var(--text);text-align:left;font-family:inherit;cursor:pointer;transition:transform .2s ease-out,box-shadow .3s,border-color .3s}
+.tile:hover,.row:hover,.row.sel{border-color:var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 32%,transparent)}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:170px;padding:22px}
+.t-ico{font-size:38px;line-height:1}
+.t-lbl{font:800 12px var(--mono);color:var(--mute)}
+.t-val{font:900 15px var(--head);color:var(--c);margin-top:6px;display:block}
+/* links */
+.bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.search{flex:1;min-width:220px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:15px 18px;font:500 15px var(--body)}
+.pill{display:flex;align-items:center;gap:10px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:0 18px;font:800 12px var(--mono);cursor:pointer}
+.pill.off .dot{background:var(--mute);animation:none}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.row{--c:var(--pink);display:flex;flex-direction:column;gap:12px;padding:22px}
+.slot{align-self:flex-start;font:800 11px var(--mono);color:var(--pink);background:rgba(255,30,122,.12);border:1px solid rgba(255,30,122,.4);padding:4px 11px;border-radius:99px}
+.slot::before{content:"SLOT #"}
+.row h3{font:800 18px/1.3 var(--body);overflow-wrap:anywhere}
+.row p{font:600 12px var(--mono);color:var(--mute);overflow-wrap:anywhere;flex:1}
+.open{align-self:flex-start;background:var(--pink);color:#fff;font:900 11.5px var(--head);letter-spacing:.6px;padding:12px 18px;border-radius:11px;text-decoration:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.open:hover{transform:translateY(-3px) scale(1.05)}
+/* viewer + impostazioni */
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}
+.vhead h2,.ph{font:900 clamp(20px,3vw,30px) var(--head);color:var(--cyan)}
+.frame{width:100%;height:min(72vh,760px);border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.box{background:rgba(12,16,26,.86);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,36px)}
+.setting{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:22px 0;border-top:1px solid var(--line)}
+.ph+.setting{margin-top:18px}
+.setting h3{font:800 14px var(--head);margin-bottom:8px;letter-spacing:.4px}
+.setting p{color:var(--mute);line-height:1.6;max-width:58ch;font-size:14.5px}
+.sw{display:flex;align-items:center;gap:12px;background:rgba(5,7,11,.9);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 18px 8px 8px;font:800 11px var(--mono);cursor:pointer;text-align:left}
+.sw i{width:44px;height:26px;border-radius:99px;background:rgba(255,255,255,.14);position:relative;flex:none;transition:.3s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.3s cubic-bezier(.34,1.56,.64,1)}
+.sw[aria-checked="true"] i{background:var(--gold)}
+.sw[aria-checked="true"] i::after{transform:translateX(18px);background:#141000}
+footer{text-align:center;color:var(--mute);font:800 12px var(--mono);padding:10px 0 30px}
+@media (max-width:980px){.l{display:none}.hero{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.brand span{display:none}.dk{padding:9px 10px}.tiles{grid-template-columns:1fr}.tile{min-height:120px}.setting{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
+<div class="grid"></div><canvas id="fx"></canvas><div class="aurora"></div><div id="fxlayer"></div><div class="cur" id="cur"></div>
 
-<div class="cyber-grid"></div>
-<canvas id="fx-canvas"></canvas>
-<div class="ambient-aurora"></div>
+<div class="navwrap"><nav class="nav">
+  <button class="brand" onclick="go('home')"><img src="1.jpg" alt="" onerror="this.onerror=null;this.src=FB"><span>Remawed10</span></button>
+  <div class="tabs" role="tablist">
+    <button class="dk on" data-t="home" style="--c:var(--green);--t:#031209" onclick="go('home')">🏠<span class="l" data-i18n="nav_home">HOME</span></button>
+    <button class="dk" data-t="links" style="--c:var(--pink);--t:#fff" onclick="go('links')">🔗<span class="l" data-i18n="nav_links">LINKS</span></button>
+    <button class="dk" data-t="roblox" style="--c:var(--cyan)" onclick="go('roblox')">🎮<span class="l" data-i18n="nav_roblox">PROGRESSI ROBLOX</span></button>
+    <button class="dk" data-t="exploits" style="--c:var(--orange);--t:#160800" onclick="go('exploits')">⚡<span class="l" data-i18n="nav_exploits">EXPLOITS ROBLOX</span></button>
+    <button class="dk" data-t="social" style="--c:var(--purple);--t:#fff" onclick="go('social')">🛜<span class="l" data-i18n="nav_social">SOCIAL</span></button>
+    <button class="dk" data-t="prefs" style="--c:var(--gold);--t:#141000" onclick="go('prefs')">⚙️<span class="l" data-i18n="nav_settings">IMPOSTAZIONI</span></button>
+  </div>
+  <select id="langSelector" class="lang" aria-label="Language" onchange="changeLanguageManual(this.value)">
+    <option value="auto">🌐 AUTO</option><option value="it">🇮🇹 IT</option><option value="en">🇬🇧 EN</option><option value="es">🇪🇸 ES</option><option value="fr">🇫🇷 FR</option><option value="pt">🇧🇷 PT</option><option value="de">🇩🇪 DE</option><option value="ru">🇷🇺 RU</option><option value="ja">🇯🇵 JA</option><option value="ko">🇰🇷 KO</option><option value="zh">🇨🇳 ZH</option><option value="ar">🇸🇦 AR</option><option value="tr">🇹🇷 TR</option><option value="pl">🇵🇱 PL</option>
+  </select>
+</nav></div>
 
-<!-- BARRA DI NAVIGAZIONE -->
-<div class="navbar-wrapper">
-  <nav class="navbar">
-    <div class="brand" onclick="switchTab('home')">
-      <img src="1.jpg" alt="Remawed10" onerror="this.src='https://placehold.co/100x100/0d111a/00e5ff?text=R10'">
-      <span class="brand-text">Remawed10</span>
-    </div>
-
-    <div class="nav-tabs" role="tablist">
-      <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">
-        🏠 <span data-i18n="nav_home">HOME</span>
-      </button>
-      <button class="tab-btn" data-tab="links" onclick="switchTab('links')">
-        🔗 <span data-i18n="nav_links">LINKS</span>
-      </button>
-      <button class="tab-btn" data-tab="roblox" onclick="handleSectionClick('roblox', 'roblox.html')">
-        🎮 <span data-i18n="nav_roblox">PROGRESSI ROBLOX</span>
-      </button>
-      <button class="tab-btn" data-tab="exploits" onclick="handleSectionClick('exploits', 'exploits.html')">
-        ⚡ <span data-i18n="nav_exploits">EXPLOITS ROBLOX</span>
-      </button>
-      <button class="tab-btn" data-tab="social" onclick="handleSectionClick('social', 'i.html')">
-        🛜 <span data-i18n="nav_social">SOCIAL</span>
-      </button>
-      <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">
-        ⚙️ <span data-i18n="nav_settings">IMPOSTAZIONI</span>
-      </button>
-    </div>
-
-    <select id="langSelector" class="lang-select" aria-label="Language" onchange="changeLanguageManual(this.value)">
-      <option value="auto">🌐 AUTO</option>
-      <option value="it">🇮🇹 IT</option>
-      <option value="en">🇬🇧 EN</option>
-      <option value="es">🇪🇸 ES</option>
-      <option value="fr">🇫🇷 FR</option>
-      <option value="pt">🇧🇷 PT</option>
-      <option value="de">🇩🇪 DE</option>
-      <option value="ru">🇷🇺 RU</option>
-      <option value="ja">🇯🇵 JA</option>
-      <option value="ko">🇰🇷 KO</option>
-      <option value="zh">🇨🇳 ZH</option>
-      <option value="ar">🇸🇦 AR</option>
-      <option value="tr">🇹🇷 TR</option>
-      <option value="pl">🇵🇱 PL</option>
-    </select>
-  </nav>
-
-  <button id="scrollTopArrow" class="scroll-arrow-btn" aria-label="Torna in alto" title="Torna in alto" onclick="scrollToTopNow()">↑</button>
-</div>
-
-<main class="main-container">
-
-  <!-- ==================== SCHEDA 1: HOME ==================== -->
-  <section id="tab-home" class="tab-panel active">
-    <div class="hero-box">
+<main class="main">
+  <section class="panel on" id="p-home">
+    <div class="hero">
       <div>
-        <div class="status-badge">
-          <span class="pulse-dot"></span> Remawed10
-        </div>
-        <h1 class="hero-title"><span data-i18n="hero_welcome">BENVENUTO SU</span> <span>Remawed10</span></h1>
-        <p class="hero-desc" data-i18n="hero_desc">
-          Benvenuto nella pagina ufficiale di Remawed10: qui trovi tutti i suoi link ufficiali, i progressi su Roblox e gli exploits Roblox, proprio dove il progetto ha avuto origine. Clicca sui social per seguirci anche lì e unisciti alla community su Discord per restare sempre aggiornato.
-        </p>
-        <div class="hero-actions">
-          <button class="btn-action btn-emerald" onclick="switchTab('links')">
-            🔗 <span data-i18n="btn_links">LINKS</span>
-          </button>
-          <button class="btn-action btn-cyan" onclick="handleSectionClick('roblox', 'roblox.html')">
-            🎮 <span data-i18n="btn_roblox">PROGRESSI ROBLOX</span>
-          </button>
-          <button class="btn-action btn-orange" onclick="handleSectionClick('exploits', 'exploits.html')">
-            ⚡ <span data-i18n="btn_exploits">EXPLOITS ROBLOX</span>
-          </button>
-          <button class="btn-action btn-purple" onclick="handleSectionClick('social', 'i.html')">
-            🛜 <span data-i18n="btn_social">SOCIAL</span>
-          </button>
-        </div>
+        <div class="badge"><span class="dot"></span>Remawed10</div>
+        <h1><span data-i18n="hero_welcome">BENVENUTO SU</span> <span class="grad">Remawed10</span></h1>
+        <p class="desc" data-i18n="hero_desc">Benvenuto nella pagina ufficiale di Remawed10: qui trovi tutti i suoi link ufficiali, i progressi su Roblox e gli exploits Roblox.</p>
       </div>
-
-      <div class="hero-avatar-card">
-        <div class="avatar-ring-wrap">
-          <div class="pulse-ring-wave"></div>
-          <div class="orbit-satellite"></div>
-          <div class="avatar-ring-outer"></div>
-          <div class="avatar-ring-spin"></div>
-          <img src="1.jpg" alt="Logo Remawed10" class="hero-avatar" onerror="this.src='https://placehold.co/200x200/070a11/00e5ff?text=R10'">
+      <div class="av">
+        <div class="ringwrap">
+          <img class="avatar" src="1.jpg" alt="Logo Remawed10" onerror="this.onerror=null;this.src=FB">
         </div>
-        <div class="avatar-tag">#Remawed10</div>
+        <div class="tag">#Remawed10</div>
       </div>
     </div>
-
-    <div class="home-grid">
-      <div class="quick-card" onclick="switchTab('links')">
-        <div class="quick-label" data-i18n="card_links_lbl">SCHEDA LINKS</div>
-        <div class="quick-val" id="homeActiveCount">SLOT ATTIVI: 3</div>
-      </div>
-      <div class="quick-card" onclick="handleSectionClick('roblox', 'roblox.html')">
-        <div class="quick-label" data-i18n="card_roblox_lbl">ROBLOX</div>
-        <div class="quick-val" style="color: var(--accent-cyan);" data-i18n="card_roblox_val">PROGRESSI</div>
-      </div>
-      <div class="quick-card exploits-card" onclick="handleSectionClick('exploits', 'exploits.html')">
-        <div class="quick-label" data-i18n="card_exploits_lbl">EXPLOITS</div>
-        <div class="quick-val" style="color: #ff944d;" data-i18n="card_exploits_val">EXPLOITS ROBLOX</div>
-      </div>
-      <div class="quick-card" onclick="handleSectionClick('social', 'i.html')">
-        <div class="quick-label" data-i18n="card_social_lbl">SOCIAL</div>
-        <div class="quick-val" style="color: #d8b4fe;" data-i18n="card_social_val">SOCIAL</div>
-      </div>
+    <div class="tiles">
+      <button class="tile" style="--c:var(--pink)" onclick="go('links')"><span class="t-ico">🔗</span><span><span class="t-lbl" data-i18n="card_links_lbl">SCHEDA LINKS</span><span class="t-val" id="homeActiveCount"></span></span></button>
+      <button class="tile" style="--c:var(--cyan)" onclick="go('roblox')"><span class="t-ico">🎮</span><span><span class="t-lbl" data-i18n="card_roblox_lbl">ROBLOX</span><span class="t-val" data-i18n="card_roblox_val">PROGRESSI</span></span></button>
+      <button class="tile" style="--c:var(--orange)" onclick="go('exploits')"><span class="t-ico">⚡</span><span><span class="t-lbl" data-i18n="card_exploits_lbl">EXPLOITS</span><span class="t-val" data-i18n="card_exploits_val">EXPLOITS ROBLOX</span></span></button>
+      <button class="tile" style="--c:var(--purple)" onclick="go('social')"><span class="t-ico">🛜</span><span><span class="t-lbl" data-i18n="card_social_lbl">SOCIAL</span><span class="t-val" data-i18n="card_social_val">SOCIAL</span></span></button>
     </div>
   </section>
 
-  <!-- ==================== SCHEDA 2: LINKS (SENZA ANTEPRIME) ==================== -->
-  <section id="tab-links" class="tab-panel">
-    <div class="links-toolbar">
-      <input type="search" id="searchInput" class="search-input" placeholder="🔍 Cerca tra i siti...">
-      <div class="counter-pill" id="counterToggle" title="Clicca per attivare/disattivare il contatore">
-        <span class="pulse-dot"></span>
-        <span id="counterText">SLOT ATTIVI: 3</span>
-      </div>
+  <section class="panel" id="p-links">
+    <div class="bar">
+      <input type="search" id="searchInput" class="search" placeholder="Cerca tra i siti...">
+      <button class="pill" id="counterToggle"><span class="dot"></span><span id="counterText"></span></button>
     </div>
-
-    <div class="links-grid" id="linksGrid">
-      <!-- Slot 1 -->
-      <article class="link-card" style="animation-delay: 0.05s;" data-slot="1" data-title="remawed10 food menu editor" data-url="https://remastfe10.github.io/remawed10menueditor/" onclick="selectSingleCard(this)">
-        <div>
-          <span class="slot-badge">SLOT #01</span>
-          <h3 class="link-title">remawed10 food menu editor</h3>
-          <p class="link-url">https://remastfe10.github.io/remawed10menueditor/</p>
-        </div>
-        <button class="btn-open-link" onclick="event.stopPropagation(); selectSingleCard(this.closest('.link-card')); openDirectLink('https://remastfe10.github.io/remawed10menueditor/')" data-i18n="open_site">APRI LINK ↗️</button>
-      </article>
-
-      <!-- Slot 2 -->
-      <article class="link-card" style="animation-delay: 0.12s;" data-slot="2" data-title="SCARICA PROGRAMMI WINDOWS" data-url="https://remastfe10.github.io/REMAWED10-DOWNLOAD-WINDOWS/" onclick="selectSingleCard(this)">
-        <div>
-          <span class="slot-badge">SLOT #02</span>
-          <h3 class="link-title">SCARICA PROGRAMMI WINDOWS</h3>
-          <p class="link-url">https://remastfe10.github.io/REMAWED10-DOWNLOAD-WINDOWS/</p>
-        </div>
-        <button class="btn-open-link" onclick="event.stopPropagation(); selectSingleCard(this.closest('.link-card')); openDirectLink('https://remastfe10.github.io/REMAWED10-DOWNLOAD-WINDOWS/')" data-i18n="open_site">APRI LINK ↗️</button>
-      </article>
-
-      <!-- Slot 3 -->
-      <article class="link-card" style="animation-delay: 0.19s;" data-slot="3" data-title="REMAWED10 MOBILE .HTML CODER" data-url="https://remastfe10.github.io/mobilecoderremawed10/" onclick="selectSingleCard(this)">
-        <div>
-          <span class="slot-badge">SLOT #03</span>
-          <h3 class="link-title">REMAWED10 MOBILE .HTML CODER</h3>
-          <p class="link-url">https://remastfe10.github.io/mobilecoderremawed10/</p>
-        </div>
-        <button class="btn-open-link" onclick="event.stopPropagation(); selectSingleCard(this.closest('.link-card')); openDirectLink('https://remastfe10.github.io/mobilecoderremawed10/')" data-i18n="open_site">APRI LINK ↗️</button>
-      </article>
-    </div>
+    <div class="rows" id="rows"></div>
   </section>
 
-  <!-- ==================== SCHEDA 3: PROGRESSI ROBLOX ==================== -->
-  <section id="tab-roblox" class="tab-panel">
-    <div class="section-frame-box">
-      <div class="section-frame-top">
-        <div>
-          <h2 class="section-frame-title" style="color: var(--accent-cyan);">🎮 <span data-i18n="nav_roblox">PROGRESSI ROBLOX</span></h2>
-          <p class="section-frame-sub" data-i18n="section_direct_hint">La disabilitazione anteprime porta direttamente al link quando è attiva.</p>
-        </div>
-        <button class="btn-open-link" onclick="openDirectLink('roblox.html')" data-i18n="open_site">APRI LINK ↗️</button>
-      </div>
-      <div class="section-frame-wrap">
-        <iframe src="roblox.html" title="Progressi Roblox" loading="lazy"></iframe>
-      </div>
-    </div>
+  <section class="panel" id="p-view">
+    <div class="vhead"><h2 id="vTitle"></h2><a class="open" id="vOpen" target="_blank" rel="noopener" data-i18n="open_site">APRI LINK ↗️</a></div>
+    <iframe class="frame" id="vFrame" title="" loading="lazy"></iframe>
   </section>
 
-  <!-- ==================== SCHEDA 4: EXPLOITS ROBLOX ==================== -->
-  <section id="tab-exploits" class="tab-panel">
-    <div class="section-frame-box">
-      <div class="section-frame-top">
-        <div>
-          <h2 class="section-frame-title" style="color: #ff944d;">⚡ <span data-i18n="nav_exploits">EXPLOITS ROBLOX</span></h2>
-          <p class="section-frame-sub" data-i18n="section_direct_hint">La disabilitazione anteprime porta direttamente al link quando è attiva.</p>
-        </div>
-        <button class="btn-open-link" onclick="openDirectLink('exploits.html')" data-i18n="open_site">APRI LINK ↗️</button>
-      </div>
-      <div class="section-frame-wrap">
-        <iframe src="exploits.html" title="Exploits Roblox" loading="lazy"></iframe>
-      </div>
+  <section class="panel" id="p-prefs"><div class="box">
+    <h2 class="ph" data-i18n="settings_title">IMPOSTAZIONI</h2>
+    <div class="setting">
+      <div><h3 data-i18n="disable_previews_title"></h3><p data-i18n="disable_previews_desc"></p></div>
+      <button class="sw" id="togglePreviewsBtn" role="switch" onclick="togglePrev()"><i></i><span id="previewBtnText"></span></button>
     </div>
-  </section>
-
-  <!-- ==================== SCHEDA 5: SOCIAL ==================== -->
-  <section id="tab-social" class="tab-panel">
-    <div class="section-frame-box">
-      <div class="section-frame-top">
-        <div>
-          <h2 class="section-frame-title" style="color: #d8b4fe;">🛜 <span data-i18n="nav_social">SOCIAL</span></h2>
-          <p class="section-frame-sub" data-i18n="section_direct_hint">La disabilitazione anteprime porta direttamente al link quando è attiva.</p>
-        </div>
-        <button class="btn-open-link" onclick="openDirectLink('i.html')" data-i18n="open_site">APRI LINK ↗️</button>
-      </div>
-      <div class="section-frame-wrap">
-        <iframe src="i.html" title="Social Remawed10" loading="lazy"></iframe>
-      </div>
+    <div class="setting">
+      <div><h3 data-i18n="disable_anim_title"></h3><p data-i18n="disable_anim_desc"></p></div>
+      <button class="sw" id="toggleAnimationsBtn" role="switch" onclick="toggleAnim()"><i></i><span id="animBtnText"></span></button>
     </div>
-  </section>
-
-  <!-- ==================== SCHEDA 6: IMPOSTAZIONI ==================== -->
-  <section id="tab-settings" class="tab-panel">
-    <div class="settings-box">
-      <h2 class="settings-header">⚙️ <span data-i18n="settings_title">IMPOSTAZIONI</span></h2>
-
-      <div class="setting-row">
-        <div class="setting-info">
-          <h3 data-i18n="disable_previews_title">DISABILITA ANTEPRIME (LINK DIRETTI)</h3>
-          <p data-i18n="disable_previews_desc">
-            Attivo per impostazione predefinita: nasconde le anteprime e ti porta direttamente ai link. Puoi disattivarlo per vedere le anteprime.
-          </p>
-        </div>
-
-        <button id="togglePreviewsBtn" class="switch-btn is-active" onclick="toggleDisablePreviews()">
-          <span id="previewBtnIcon">🔗</span>
-          <span id="previewBtnText" data-i18n="previews_disabled_on">DISABILITA ANTEPRIME: ATTIVO</span>
-        </button>
-      </div>
-
-      <div class="setting-row">
-        <div class="setting-info">
-          <h3 data-i18n="disable_anim_title">DISABILITA ANIMAZIONI SCHERMO</h3>
-          <p data-i18n="disable_anim_desc">
-            Rimuove tutte le animazioni, particelle, onde d'urto, griglie in movimento e transizioni su tutto lo schermo lasciando tutti gli elementi visibili.
-          </p>
-        </div>
-
-        <button id="toggleAnimationsBtn" class="switch-btn" onclick="toggleScreenAnimations()">
-          <span id="animBtnIcon">✨</span>
-          <span id="animBtnText" data-i18n="anim_enabled">ANIMAZIONI ATTIVE</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
+  </div></section>
 </main>
+<footer>⚡ Remawed10 ⚡</footer>
 
-<footer>
-  ⚡ Remawed10 ⚡
-</footer>
-
-<script>
-const translations = {
+<script>const translations = {
   it: {
     nav_home: "HOME",
     nav_links: "LINKS",
@@ -1741,263 +658,103 @@ const translations = {
   }
 };
 
-let currentLang = 'it';
-let animationsDisabled = false;
-let disablePreviews = localStorage.getItem('remawed10_disable_previews') === '0' ? false : true;
+const FB="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23ff6f59'/><text x='50' y='63' font-size='38' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='%2315122b'>R10</text></svg>";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const DIRECT={roblox:'roblox.html',exploits:'exploits.html',social:'i.html'};
+const NAVKEY={roblox:'nav_roblox',exploits:'nav_exploits',social:'nav_social'};
+const LINKS=[["remawed10 food menu editor","https://remastfe10.github.io/remawed10menueditor/"],["REMAWED10 MOBILE .HTML CODER","https://remastfe10.github.io/mobilecoderremawed10/"]];
+let lang='it',noAnim=st.get('remawed10_no_anim')==='1',noPrev=st.get('remawed10_disable_previews')!=='0',counterOn=true,tab='home',ac;
+const dict=()=>translations[lang]||translations.it;
 
-function syncCompactScrollHeader() {
-  if (window.scrollY > 80) {
-    document.body.classList.add('scrolled-compact');
-  } else {
-    document.body.classList.remove('scrolled-compact');
-  }
+function tone(a,b,d,v=.04){if(noAnim)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(v,t);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(t+d)}catch(e){}}
+
+/* righe dei link */
+$('#rows').innerHTML=LINKS.map((l,i)=>`<article class="row" data-i="${i}"><b class="slot">${String(i+1).padStart(2,'0')}</b><div><h3></h3><p></p></div><a class="open" target="_blank" rel="noopener" data-i18n="open_site">APRI LINK ↗️</a></article>`).join('');
+const rows=$$('.row');
+rows.forEach((r,i)=>{r.querySelector('h3').textContent=LINKS[i][0];r.querySelector('p').textContent=LINKS[i][1];r.querySelector('a').href=LINKS[i][1];
+  r.addEventListener('click',()=>select(r));
+  r.querySelector('a').addEventListener('click',e=>{e.stopPropagation();select(r);tone(750,1200,.1,.06)});
+  r.addEventListener('pointermove',e=>{const b=r.getBoundingClientRect();r.style.setProperty('--mx',e.clientX-b.left+'px');r.style.setProperty('--my',e.clientY-b.top+'px')});
+  r.addEventListener('mouseenter',()=>tone(480,720,.04,.02))});
+function select(r){rows.forEach(x=>x.classList.toggle('sel',x===r))}
+
+/* navigazione */
+function go(t){
+  tone(520,960,.09,.05);
+  if(DIRECT[t]&&noPrev){window.open(DIRECT[t],'_blank','noopener');return}
+  if(location.hash!=='#'+t)location.hash=t;else render(t);
 }
-
-window.addEventListener('scroll', syncCompactScrollHeader, { passive: true });
-
-function scrollToTopNow() {
-  playTone(640, 980, 0.08, 'sine', 0.05);
-  window.scrollTo({ top: 0, behavior: animationsDisabled ? 'auto' : 'smooth' });
+function render(t){
+  if(!['home','links','roblox','exploits','social','prefs'].includes(t))t='home';
+  if(DIRECT[t]&&noPrev)t='home';
+  tab=t;
+  $$('.panel').forEach(p=>p.classList.remove('on'));
+  $('#p-'+(DIRECT[t]?'view':t)).classList.add('on');
+  $$('.dk').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  if(DIRECT[t]){$('#vTitle').textContent=dict()[NAVKEY[t]];$('#vOpen').href=DIRECT[t];$('#vFrame').title=dict()[NAVKEY[t]];$('#vFrame').src=DIRECT[t]}
+  window.scrollTo({top:0,behavior:noAnim?'auto':'smooth'});
 }
+window.addEventListener('hashchange',()=>render(location.hash.slice(1)));
 
-function detectBrowserLanguage() {
-  const browserLangs = navigator.languages && navigator.languages.length
-    ? navigator.languages
-    : [navigator.language || navigator.userLanguage || 'it'];
-
-  for (let l of browserLangs) {
-    const code = l.toLowerCase().split('-')[0];
-    if (translations[code]) return code;
-  }
-  return 'it';
+/* lingue */
+function detect(){for(const l of (navigator.languages||[navigator.language||'it'])){const c=l.toLowerCase().split('-')[0];if(translations[c])return c}return 'it'}
+function applyT(code){
+  lang=translations[code]?code:'en';const d=dict();
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $$('[data-i18n]').forEach(el=>{if(d[el.dataset.i18n])el.textContent=d[el.dataset.i18n]});
+  $('#searchInput').placeholder=d.search_ph||'';
+  $$('.dk').forEach(b=>b.setAttribute('aria-label',b.querySelector('.l').textContent));
+  if(DIRECT[tab]){$('#vTitle').textContent=d[NAVKEY[tab]]}
+  prefsUI();counts();
 }
+function changeLanguageManual(v){tone(620,920,.08,.05);if(v==='auto'){st.del('remawed10_lang');applyT(detect())}else{st.set('remawed10_lang',v);applyT(v)}}
 
-function applyTranslations(langCode) {
-  currentLang = translations[langCode] ? langCode : 'en';
-  const dict = translations[currentLang];
-  document.documentElement.lang = currentLang;
-  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+/* impostazioni */
+function prefsUI(){const d=dict();
+  document.body.classList.toggle('no-anim',noAnim);
+  $('#togglePreviewsBtn').setAttribute('aria-checked',noPrev);$('#previewBtnText').textContent=noPrev?d.previews_disabled_on:d.previews_disabled_off;
+  $('#toggleAnimationsBtn').setAttribute('aria-checked',noAnim);$('#animBtnText').textContent=noAnim?d.anim_disabled:d.anim_enabled}
+function togglePrev(){tone(560,780,.07);noPrev=!noPrev;st.set('remawed10_disable_previews',noPrev?'1':'0');prefsUI()}
+function toggleAnim(){tone(460,320,.07);noAnim=!noAnim;st.set('remawed10_no_anim',noAnim?'1':'0');prefsUI()}
 
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (dict[key]) el.textContent = dict[key];
-  });
+/* contatore e ricerca */
+function counts(){const d=dict(),n=rows.length;$('#homeActiveCount').textContent=`${d.active_slots}: ${n}`;$('#counterText').textContent=counterOn?`${d.active_slots}: ${n}`:d.counter_off}
+$('#counterToggle').addEventListener('click',e=>{tone(400,300,.06);counterOn=!counterOn;e.currentTarget.classList.toggle('off',!counterOn);counts()});
+$('#searchInput').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();rows.forEach((r,i)=>{r.style.display=(LINKS[i][0].toLowerCase().includes(q)||LINKS[i][1].toLowerCase().includes(q)||String(i+1).includes(q))?'':'none'})});
+window.addEventListener('keydown',e=>{if(/^(input|select|textarea)$/i.test(document.activeElement.tagName))return;const n=parseInt(e.key,10);if(n>=1&&rows[n-1]){go('links');select(rows[n-1])}});
 
-  const searchInput = document.getElementById('searchInput');
-  if (searchInput && dict.search_ph) searchInput.placeholder = dict.search_ph;
+/* bagliore che segue il cursore */
+window.addEventListener('pointermove',e=>{if(noAnim)return;document.body.style.setProperty('--gx',e.clientX+'px');document.body.style.setProperty('--gy',e.clientY+'px')},{passive:true});
 
-  updateSettingsButtons();
-  updateCounts();
-}
-
-function changeLanguageManual(val) {
-  playTone(620, 920, 0.08, 'sine', 0.05);
-  if (val === 'auto') {
-    localStorage.removeItem('remawed10_lang');
-    applyTranslations(detectBrowserLanguage());
-  } else {
-    localStorage.setItem('remawed10_lang', val);
-    applyTranslations(val);
-  }
-}
-
-const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-function playTone(freqStart, freqEnd, duration, type = 'sine', vol = 0.04) {
-  try {
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freqStart, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(freqEnd, audioCtx.currentTime + duration);
-    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-    gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + duration);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
-  } catch (e) {}
-}
-
-function switchTab(tabName) {
-  playTone(520, 960, 0.09, 'triangle', 0.05);
-
-  document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.tab === tabName);
-  });
-
-  document.querySelectorAll('.tab-panel').forEach(panel => {
-    panel.classList.remove('active');
-  });
-
-  const target = document.getElementById('tab-' + tabName);
-  if (target) target.classList.add('active');
-
-  window.scrollTo({ top: 0, behavior: animationsDisabled ? 'auto' : 'smooth' });
-}
-
-function handleSectionClick(tabName, directUrl) {
-  if (disablePreviews) {
-    openDirectLink(directUrl);
-  } else {
-    switchTab(tabName);
-  }
-}
-
-const cards = Array.from(document.querySelectorAll('.link-card'));
-
-function selectSingleCard(cardEl) {
-  cards.forEach(c => c.classList.remove('selected'));
-  if (cardEl) cardEl.classList.add('selected');
-}
-
-window.addEventListener('keydown', (e) => {
-  const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-  if (activeTag === 'input' || activeTag === 'select' || activeTag === 'textarea') return;
-
-  const num = parseInt(e.key, 10);
-  if (!isNaN(num) && num >= 1) {
-    const targetCard = cards.find(c => parseInt(c.dataset.slot, 10) === num);
-    if (targetCard) {
-      switchTab('links');
-      selectSingleCard(targetCard);
-    }
-  }
-});
-
-function openDirectLink(url) {
-  playTone(750, 1200, 0.1, 'sine', 0.06);
-  if (url) {
-    window.open(url, '_blank');
-  }
-}
-
-function updateSettingsButtons() {
-  const dict = translations[currentLang] || translations.it;
-
-  const prevBtn = document.getElementById('togglePreviewsBtn');
-  const prevText = document.getElementById('previewBtnText');
-  const prevIcon = document.getElementById('previewBtnIcon');
-
-  if (disablePreviews) {
-    document.body.classList.add('previews-disabled');
-    prevBtn.classList.add('is-active');
-    prevIcon.textContent = '🔗';
-    prevText.textContent = dict.previews_disabled_on;
-  } else {
-    document.body.classList.remove('previews-disabled');
-    prevBtn.classList.remove('is-active');
-    prevIcon.textContent = '👁️';
-    prevText.textContent = dict.previews_disabled_off;
-  }
-
-  const animBtn = document.getElementById('toggleAnimationsBtn');
-  const animText = document.getElementById('animBtnText');
-  const animIcon = document.getElementById('animBtnIcon');
-
-  if (animationsDisabled) {
-    document.body.classList.add('no-animations');
-    animBtn.classList.add('is-active');
-    animIcon.textContent = '🛑';
-    animText.textContent = dict.anim_disabled;
-  } else {
-    document.body.classList.remove('no-animations');
-    animBtn.classList.remove('is-active');
-    animIcon.textContent = '✨';
-    animText.textContent = dict.anim_enabled;
-  }
-}
-
-function toggleDisablePreviews() {
-  playTone(560, 780, 0.07);
-  disablePreviews = !disablePreviews;
-  localStorage.setItem('remawed10_disable_previews', disablePreviews ? '1' : '0');
-  updateSettingsButtons();
-}
-
-function toggleScreenAnimations() {
-  playTone(460, 320, 0.07);
-  animationsDisabled = !animationsDisabled;
-  localStorage.setItem('remawed10_no_anim', animationsDisabled ? '1' : '0');
-  updateSettingsButtons();
-}
-
-if (localStorage.getItem('remawed10_no_anim') === '1') {
-  animationsDisabled = true;
-}
-
-let counterActive = true;
-const counterToggle = document.getElementById('counterToggle');
-const counterText = document.getElementById('counterText');
-const homeActiveCount = document.getElementById('homeActiveCount');
-
-function updateCounts() {
-  const total = cards.length;
-  const dict = translations[currentLang] || translations.it;
-  homeActiveCount.textContent = `${dict.active_slots}: ${total}`;
-  counterText.textContent = counterActive ? `${dict.active_slots}: ${total}` : dict.counter_off;
-}
-
-counterToggle.addEventListener('click', () => {
-  playTone(400, 300, 0.06);
-  counterActive = !counterActive;
-  counterToggle.classList.toggle('off', !counterActive);
-  updateCounts();
-});
-
-document.getElementById('searchInput').addEventListener('input', (e) => {
-  const q = e.target.value.toLowerCase().trim();
-  cards.forEach(card => {
-    const title = card.dataset.title.toLowerCase();
-    const url = card.dataset.url.toLowerCase();
-    const slot = card.dataset.slot;
-    card.style.display = (title.includes(q) || url.includes(q) || slot.includes(q)) ? 'flex' : 'none';
-  });
-});
-
-const savedLang = localStorage.getItem('remawed10_lang');
-if (savedLang && translations[savedLang]) {
-  document.getElementById('langSelector').value = savedLang;
-  applyTranslations(savedLang);
-} else {
-  document.getElementById('langSelector').value = 'auto';
-  applyTranslations(detectBrowserLanguage());
-}
-
-syncCompactScrollHeader();
-
-cards.forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    if (animationsDisabled) return;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    card.style.setProperty('--mouse-x', `${x}px`);
-    card.style.setProperty('--mouse-y', `${y}px`);
-
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -7;
-    const rotateY = ((x - centerX) / centerX) * 7;
-    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
-  });
-
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
-  });
-
-  card.addEventListener('mouseenter', () => {
-    if (!animationsDisabled) playTone(480, 720, 0.04, 'sine', 0.02);
-  });
-});
-
-const canvas = document.getElementById('fx-canvas');
+const sl=st.get('remawed10_lang');
+if(sl&&translations[sl]){$('#langSelector').value=sl;applyT(sl)}else{$('#langSelector').value='auto';applyT(detect())}
+render(location.hash.slice(1));
+</script>
+<script>
+/* inclinazione 3D delle schede */
+$$('.tile,.row').forEach(el=>{
+  el.addEventListener('pointermove',e=>{if(noAnim||e.pointerType==='touch')return;const b=el.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+    el.style.setProperty('--mx',x+'px');el.style.setProperty('--my',y+'px');
+    el.style.transform=`perspective(900px) rotateX(${(y/b.height-.5)*-7}deg) rotateY(${(x/b.width-.5)*7}deg) scale(1.02)`});
+  el.addEventListener('pointerleave',()=>{el.style.transform=''})});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches&&st.get('remawed10_no_anim')===null){noAnim=true;prefsUI()}
+/* extra: cursore, emoji che salgono, meteore */
+(()=>{const L=$('#fxlayer'),cur=$('#cur'),E=['🎮','⚡','🔗','🛜','✨','💎'],C=['var(--cyan)','var(--pink)','var(--purple)','var(--gold)'];
+ for(let i=0;i<14;i++){const s=document.createElement('span');s.className='fl';s.textContent=E[i%E.length];s.style.cssText=`left:${Math.random()*100}%;font-size:${18+Math.random()*26}px;--d:${14+Math.random()*16}s;--dl:-${Math.random()*20}s`;L.appendChild(s)}
+ for(let i=0;i<5;i++){const s=document.createElement('span');s.className='met';s.style.cssText=`left:${40+Math.random()*60}%;--c:${C[i%4]};--d:${3+Math.random()*3}s;--dl:-${Math.random()*8}s`;L.appendChild(s)}
+ let tx=-100,ty=-100,cx=-100,cy=-100;
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
+ addEventListener('pointerover',e=>cur.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,.row,.tile,select,input'))));
+ (function loop(){if(!noAnim){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`}requestAnimationFrame(loop)})();
+})();
+const canvas = document.getElementById('fx');
 const ctx = canvas.getContext('2d');
 let w, h;
 let particles = [];
 let shockwaves = [];
 let trail = [];
+let sparks = [];
 let mouse = { x: null, y: null };
 const palette = ['#00e5ff', '#ff1e7a', '#a855f7', '#ff6b00', '#ffd000'];
 
@@ -2011,7 +768,7 @@ resize();
 window.addEventListener('mousemove', (e) => {
   mouse.x = e.clientX;
   mouse.y = e.clientY;
-  if (!animationsDisabled) {
+  if (!noAnim) {
     trail.push({
       x: e.clientX,
       y: e.clientY,
@@ -2023,7 +780,11 @@ window.addEventListener('mousemove', (e) => {
 });
 
 window.addEventListener('click', (e) => {
-  if (!animationsDisabled) {
+  if (!noAnim) {
+    for (let k = 0; k < 18; k++) {
+      const an = Math.random() * 6.283, sp = 2 + Math.random() * 5;
+      sparks.push({ x: e.clientX, y: e.clientY, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp, life: 1, color: palette[k % palette.length] });
+    }
     shockwaves.push({
       x: e.clientX,
       y: e.clientY,
@@ -2035,7 +796,7 @@ window.addEventListener('click', (e) => {
   }
 });
 
-for (let i = 0; i < 95; i++) {
+for (let i = 0; i < 140; i++) {
   particles.push({
     x: Math.random() * w,
     y: Math.random() * h,
@@ -2050,7 +811,7 @@ for (let i = 0; i < 95; i++) {
 function animateFX() {
   ctx.clearRect(0, 0, w, h);
 
-  if (!animationsDisabled) {
+  if (!noAnim) {
     for (let i = 0; i < particles.length; i++) {
       let p = particles[i];
       p.x += p.vx;
@@ -2115,6 +876,17 @@ function animateFX() {
       ctx.fill();
     }
 
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      s.x += s.vx; s.y += s.vy; s.vy += 0.12; s.vx *= 0.98; s.life -= 0.02;
+      if (s.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, 2.4 * s.life + 0.4, 0, Math.PI * 2);
+      ctx.fillStyle = s.color;
+      ctx.globalAlpha = s.life;
+      ctx.fill();
+    }
+
     for (let i = shockwaves.length - 1; i >= 0; i--) {
       let sw = shockwaves[i];
       sw.radius += 7.5;
@@ -2140,6 +912,5 @@ function animateFX() {
 
 animateFX();
 </script>
-
 </body>
 </html>
